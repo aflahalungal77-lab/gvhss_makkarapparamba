@@ -46,7 +46,7 @@
       const welcome = document.querySelector(".welcome-image");
       if (welcome && data.images?.welcome) welcome.src = data.images.welcome;
       const wa = document.getElementById("whatsapp-float");
-      if (wa && /^\\d{10,15}$/.test(data.whatsappNumber || "")) wa.dataset.number = data.whatsappNumber;
+      if (wa && /^\d{10,15}$/.test(data.whatsappNumber || "")) wa.dataset.number = data.whatsappNumber;
     }
     if (document.body.classList.contains("about-page")) {
       setText(".ab-hero .ab-kicker", about.heroKicker);
