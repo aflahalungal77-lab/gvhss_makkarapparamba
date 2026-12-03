@@ -19,7 +19,15 @@
     "galleryDescription": "Explore moments and memories from GVHSS Makkaraparamba. Photos will be added here soon.",
     "contactEyebrow": "Contact us",
     "contactTitle": "How can we help you?",
-    "contactDescription": "Have a question about the school? Send a message to the Headmaster (HM) on WhatsApp."
+    "contactDescription": "Have a question about the school? Send a message to the Headmaster (HM) on WhatsApp.",
+    "feature1Title": "Learning",
+    "feature1Description": "Learn new lessons, ask questions and build your skills.",
+    "feature2Title": "Friendship",
+    "feature2Description": "Help others, make friends and learn to work as a team.",
+    "feature3Title": "Good Values",
+    "feature3Description": "Practise kindness, honesty and respect for everyone.",
+    "feature4Title": "New Ideas",
+    "feature4Description": "Explore your interests and think about your future."
   },
   "about": {
     "heroKicker": "GET TO KNOW US",
@@ -34,5 +42,19 @@
     "hero": "/assets/images/school.png",
     "welcome": "/assets/images/school.png",
     "about": "/assets/images/school.png"
+  },
+  "siteName": "GVHSS Makkaraparamba",
+  "galleryTitle": "Our School Gallery",
+  "galleryDescription": "A place for the moments, memories and experiences that make our school special.",
+  "visibility": {
+    "highlights": true,
+    "quote": true,
+    "gallery": true,
+    "contact": true
+  },
+  "theme": {
+    "primary": "#1456a0",
+    "navy": "#102847",
+    "pale": "#f5f9ff"
   }
 }
