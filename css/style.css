@@ -2806,3 +2806,6 @@ textarea:focus-visible {
     padding: 24px 19px;
   }
 }
+
+/* Preserve line breaks entered in the admin editor. */
+.hero h1{white-space:pre-line}
