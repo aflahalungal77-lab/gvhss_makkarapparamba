@@ -60,10 +60,10 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{width:min(1120px
 </section>
 <section class="group" data-group="images"><h2>Website images</h2><p>Choose replacement images for the main homepage and About page. Use JPG, PNG or WebP.</p>
 <div class="field"><label>Homepage hero image</label><input type="file" accept="image/jpeg,image/png,image/webp" data-image="hero"></div><div class="field"><label>Homepage About image</label><input type="file" accept="image/jpeg,image/png,image/webp" data-image="welcome"></div><div class="field"><label>About page image</label><input type="file" accept="image/jpeg,image/png,image/webp" data-image="about"></div>
-<div class="note">Image uploads are published to the website repository. Keep each image under 3 MB for reliable uploads.</div>
+<div class="note">Image uploads are published to the website repository. Keep each image under 3 MB. For multiple photos, keep the combined upload around 3 MB per publish.</div>
 </section>
 <section class="group" data-group="gallery"><h2>School gallery</h2><p>Add several school photos. They will appear on the public Gallery page after publishing.</p>
-<div class="upload"><div class="field"><label for="gallery-files">Select photos</label><input id="gallery-files" type="file" accept="image/jpeg,image/png,image/webp" multiple></div><p class="muted">JPG, PNG or WebP · maximum 3 MB per photo · up to 12 at a time.</p><div id="gallery-previews" class="previews"></div></div>
+<div class="upload"><div class="field"><label for="gallery-files">Select photos</label><input id="gallery-files" type="file" accept="image/jpeg,image/png,image/webp" multiple></div><p class="muted">JPG, PNG or WebP · maximum 3 MB per photo · about 3 MB total per publish.</p><div id="gallery-previews" class="previews"></div></div>
 <div class="status" id="gallery-count"></div>
 </section>
 <div class="note">Publishing writes the updated content and uploaded images to GitHub. Vercel will then deploy the changes to the live website.</div><div class="status" id="save-status" role="status"></div>
