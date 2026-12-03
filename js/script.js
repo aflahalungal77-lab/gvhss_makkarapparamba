@@ -1,165 +1,79 @@
+/* GVHSS Makkaraparamba — website interactions */
+document.addEventListener("DOMContentLoaded", async () => {
+  let HM_WHATSAPP_NUMBER = "";
+  try {
+    const response = await fetch("/data/site-content.json", { cache: "no-store" });
+    if (response.ok) {
+      const settings = await response.json();
+      HM_WHATSAPP_NUMBER = String(settings.whatsappNumber || "").replace(/\D/g, "");
+    }
+  } catch (_) {}
 
-/* ===================================
-   GVHSS MAKKARAPPARAMBA
-   File: js/script.js
-=================================== */
+  if (window.lucide) window.lucide.createIcons();
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 
-/*
-  IMPORTANT:
-  Replace this placeholder with the HM's
-  verified WhatsApp number.
-
-  Example format: 919876543210
-  Include country code. Do not use + or spaces.
-*/
-const HM_WHATSAPP_NUMBER = "91XXXXXXXXXX";
-
-document.addEventListener("DOMContentLoaded", () => {
-  // Show Lucide icons
-  if (window.lucide) {
-    window.lucide.createIcons();
-  }
-
-  // Current year in footer
-  const yearElement = document.getElementById("year");
-
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-  }
-
-  // Mobile navigation
   const menuToggle = document.querySelector(".menu-toggle");
   const mainNav = document.getElementById("main-nav");
-
   if (menuToggle && mainNav) {
     menuToggle.addEventListener("click", () => {
-      const isOpen = mainNav.classList.toggle("open");
-
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close menu" : "Open menu"
-      );
+      const open = mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
-
-    // Close menu after clicking a link
-    mainNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        mainNav.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open menu");
-      });
-    });
-
-    // Close menu with Escape
-    document.addEventListener("keydown", (event) => {
+    mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      mainNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open menu");
+    }));
+    document.addEventListener("keydown", event => {
       if (event.key === "Escape") {
         mainNav.classList.remove("open");
         menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open menu");
       }
     });
   }
 
-  // Back-to-top button visibility
   const floatingTop = document.querySelector(".floating-top");
-
   if (floatingTop) {
-    const updateBackToTop = () => {
-      floatingTop.classList.toggle("visible", window.scrollY > 350);
-    };
-
-    window.addEventListener("scroll", updateBackToTop, { passive: true });
-    updateBackToTop();
+    const update = () => floatingTop.classList.toggle("visible", window.scrollY > 350);
+    window.addEventListener("scroll", update, { passive: true });
+    update();
   }
 
-  // WhatsApp floating button
-  const whatsappFloat = document.getElementById("whatsapp-float");
-
-  if (whatsappFloat) {
-    whatsappFloat.addEventListener("click", (event) => {
-      event.preventDefault();
-
-      if (!isValidWhatsAppNumber()) {
-        alert("Please add the HM's verified WhatsApp number in js/script.js.");
-        return;
-      }
-
-      const message =
-        "Hello Sir, I would like to know more about GVHSS Makkaraparamba.";
-
-      openWhatsApp(message);
-    });
-  }
-
-  // Contact form sends a prepared message to WhatsApp
-  const contactForm = document.getElementById("contact-form");
-  const formStatus = document.getElementById("form-status");
-
-  if (contactForm) {
-    contactForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      if (!isValidWhatsAppNumber()) {
-        if (formStatus) {
-          formStatus.textContent =
-            "The HM's WhatsApp number has not been configured yet.";
-        }
-
-        alert("Please add the HM's verified WhatsApp number in js/script.js.");
-        return;
-      }
-
-      const formData = new FormData(contactForm);
-
-      const name = String(formData.get("name") || "").trim();
-      const email = String(formData.get("email") || "").trim();
-      const subject = String(formData.get("subject") || "").trim();
-      const message = String(formData.get("message") || "").trim();
-
-      if (!name || !subject || !message) {
-        if (formStatus) {
-          formStatus.textContent = "Please complete all required fields.";
-        }
-        return;
-      }
-
-      const whatsappMessage = [
-        "Hello Sir,",
-        "",
-        "I have an enquiry about GVHSS Makkaraparamba.",
-        "",
-        "Name: " + name,
-        email ? "Email: " + email : "",
-        "Topic: " + subject,
-        "",
-        "Message:",
-        message
-      ]
-        .filter(Boolean)
-        .join("\n");
-
-      if (formStatus) {
-        formStatus.textContent =
-          "Opening WhatsApp. Please review your message and press Send.";
-      }
-
-      openWhatsApp(whatsappMessage);
-    });
-  }
-
-  function isValidWhatsAppNumber() {
-    // International number with country code, digits only
-    return /^\d{10,15}$/.test(HM_WHATSAPP_NUMBER);
-  }
-
+  function validNumber() { return /^\d{10,15}$/.test(HM_WHATSAPP_NUMBER); }
   function openWhatsApp(message) {
-    const url =
-      "https://wa.me/" +
-      HM_WHATSAPP_NUMBER +
-      "?text=" +
-      encodeURIComponent(message);
-
-    window.open(url, "_blank", "noopener,noreferrer");
+    if (!validNumber()) {
+      alert("The school's official WhatsApp number has not been configured yet.");
+      return;
+    }
+    window.open("https://wa.me/" + HM_WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
   }
+
+  const whatsappFloat = document.getElementById("whatsapp-float");
+  if (whatsappFloat) whatsappFloat.addEventListener("click", event => {
+    event.preventDefault();
+    openWhatsApp("Hello Sir, I would like to know more about GVHSS Makkaraparamba.");
+  });
+
+  const form = document.getElementById("contact-form");
+  const status = document.getElementById("form-status");
+  if (form) form.addEventListener("submit", event => {
+    event.preventDefault();
+    const values = new FormData(form);
+    const name = String(values.get("name") || "").trim();
+    const email = String(values.get("email") || "").trim();
+    const subject = String(values.get("subject") || "").trim();
+    const message = String(values.get("message") || "").trim();
+    if (!name || !subject || !message) {
+      if (status) status.textContent = "Please complete all required fields.";
+      return;
+    }
+    if (!validNumber()) {
+      if (status) status.textContent = "The school's official WhatsApp number has not been configured yet.";
+      return;
+    }
+    if (status) status.textContent = "Opening WhatsApp. Please review your message and press Send.";
+    openWhatsApp(["Hello Sir,", "", "I have an enquiry about GVHSS Makkaraparamba.", "", "Name: " + name, email ? "Email: " + email : "", "Topic: " + subject, "", "Message:", message].filter(Boolean).join("\n"));
+  });
 });
