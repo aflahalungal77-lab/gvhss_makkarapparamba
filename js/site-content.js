@@ -41,6 +41,8 @@
     if (document.body.classList.contains("about-page")) {
       setText(".ab-hero .ab-kicker", about.heroKicker);
       setText(".ab-hero h1", about.heroTitle);
+      const aboutHeading = document.querySelector(".ab-hero h1");
+      if (aboutHeading) aboutHeading.style.whiteSpace = "pre-line";
       setText(".ab-hero p", about.heroDescription);
       setText(".ab-copy h2", about.introTitle);
       const paragraphs = document.querySelectorAll(".ab-copy p");
@@ -50,6 +52,9 @@
       if (photo && data.images?.about) photo.src = data.images.about;
     }
     if (location.pathname.endsWith("/pages/gallery.html")) {
+      setText(".hero .eyebrow", "GVHSS Makkaraparamba");
+      setText(".hero h1", data.galleryTitle || "Our School Gallery");
+      setText(".intro", data.galleryDescription || "A place for the moments, memories and experiences that make our school special.");
       const wrap = document.querySelector(".gallery-wrap");
       if (wrap && Array.isArray(data.gallery) && data.gallery.length) {
         wrap.innerHTML = '<div class="photo-grid">' + data.gallery.map((src, i) =>
