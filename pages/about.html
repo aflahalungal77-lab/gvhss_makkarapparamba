@@ -3,108 +3,137 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Us | GVHSS Makkaraparamba</title>
-  <meta name="description" content="Learn about GVHSS Makkaraparamba, our learning environment, school activities and values.">
+  <meta name="theme-color" content="#1456a0">
+  <meta name="description" content="Discover GVHSS Makkaraparamba, our approach to learning and the values that guide our school community.">
+  <title>About Our School | GVHSS Makkaraparamba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/pages.css">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <style>
+    .about-page{--ab-blue:#1456a0;--ab-navy:#102847;--ab-muted:#718096;--ab-pale:#f3f7fd;--ab-border:#e2eaf4;color:#34465c;background:#fff;font-family:"DM Sans",sans-serif}
+    .about-page *{box-sizing:border-box}.about-page img{display:block;width:100%;object-fit:cover}.about-page a{color:inherit;text-decoration:none}
+    .ab-container{width:min(1160px,90%);margin-inline:auto}
+    .ab-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);border-bottom:1px solid var(--ab-border);backdrop-filter:blur(16px)}
+    .ab-nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .ab-brand{display:flex;align-items:center;gap:12px;color:var(--ab-navy);font-weight:800}.ab-brand img{width:46px;height:46px;object-fit:contain}.ab-brand span{display:grid;line-height:1.25}.ab-brand small{margin-top:4px;color:var(--ab-muted);font-size:9px;letter-spacing:1px}
+    .ab-home{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border:1px solid var(--ab-border);border-radius:10px;color:var(--ab-blue);font-size:12px;font-weight:800;transition:.2s}
+    .ab-home:hover{background:var(--ab-pale);border-color:#b8cde8;transform:translateY(-1px)}
+    .ab-hero{position:relative;min-height:535px;display:flex;align-items:end;overflow:hidden;isolation:isolate;background:#102847;color:#fff}
+    .ab-hero:before{position:absolute;inset:0;z-index:-2;content:"";background:url("../assets/images/school.png") center 48%/cover no-repeat}
+    .ab-hero:after{position:absolute;inset:0;z-index:-1;content:"";background:linear-gradient(90deg,rgba(7,28,57,.92),rgba(7,28,57,.56) 60%,rgba(7,28,57,.15)),linear-gradient(0deg,rgba(7,28,57,.38),transparent 55%)}
+    .ab-hero-content{padding-block:100px 82px}.ab-kicker{display:inline-flex;align-items:center;gap:9px;color:var(--ab-blue);font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.ab-kicker:before{width:22px;height:2px;background:currentColor;content:""}
+    .ab-hero .ab-kicker{padding:9px 13px;border:1px solid rgba(255,255,255,.3);border-radius:30px;background:rgba(255,255,255,.1);color:#e0edff}
+    .ab-hero h1{max-width:720px;margin:24px 0 16px;font-family:Manrope,sans-serif;font-size:clamp(42px,6vw,72px);line-height:1.08;letter-spacing:-2.4px}
+    .ab-hero p{max-width:560px;color:#e1eaf7;font-size:16px;line-height:1.9}
+    .ab-primary{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:14px 18px;border-radius:10px;background:#fff;color:var(--ab-blue);font-size:12px;font-weight:800;transition:.2s}
+    .ab-primary:hover{background:#eaf3ff;transform:translateY(-2px)}
+    .ab-intro{padding:100px 0}.ab-intro-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:70px}
+    .ab-photo-wrap{position:relative;min-width:0}.ab-photo-wrap:before{position:absolute;top:-14px;left:-14px;width:35%;height:35%;border-radius:20px;background:#eaf3ff;content:""}
+    .ab-photo{position:relative;height:430px;border-radius:20px;box-shadow:0 18px 50px rgba(17,55,99,.13)}
+    .ab-caption{position:absolute;right:-14px;bottom:20px;max-width:250px;padding:15px 18px;border:1px solid var(--ab-border);border-radius:12px;background:#fff;box-shadow:0 12px 30px rgba(17,55,99,.12);color:var(--ab-navy);font-size:12px;font-weight:800}
+    .ab-copy h2,.ab-values-heading h2{margin:16px 0 18px;color:var(--ab-navy);font-family:Manrope,sans-serif;font-size:clamp(31px,4vw,45px);line-height:1.2;letter-spacing:-1.4px}
+    .ab-copy h2 span{color:var(--ab-blue)}.ab-copy p{margin-top:13px;color:var(--ab-muted);font-size:14px;line-height:2}
+    .ab-values{padding:88px 0 100px;background:var(--ab-pale)}.ab-values-heading{max-width:620px;margin:0 auto 42px;text-align:center}
+    .ab-values-heading .ab-kicker{justify-content:center}.ab-values-heading h2{margin-bottom:12px}.ab-values-heading>p{color:var(--ab-muted);font-size:14px;line-height:1.8}
+    .ab-value-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .ab-card{min-height:225px;padding:28px;border:1px solid var(--ab-border);border-radius:17px;background:#fff;transition:transform .22s,box-shadow .22s}
+    .ab-card:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(17,55,99,.09)}
+    .ab-icon{width:48px;height:48px;display:grid;place-items:center;margin-bottom:22px;border-radius:14px;background:#eaf3ff;color:var(--ab-blue)}
+    .ab-card h3{margin-bottom:9px;color:var(--ab-navy);font-family:Manrope,sans-serif;font-size:17px}.ab-card p{color:var(--ab-muted);font-size:12px;line-height:1.9}
+    .ab-closing{padding:76px 0;background:var(--ab-blue);color:#fff;text-align:center}.ab-closing-inner{max-width:760px}
+    .ab-closing h2{margin-bottom:13px;font-family:Manrope,sans-serif;font-size:clamp(28px,4vw,40px);letter-spacing:-1px}
+    .ab-closing p{color:#e0edff;font-size:14px;line-height:1.8}.ab-closing .ab-primary{margin-top:23px}
+    .ab-footer{padding:23px 0;background:#0b2547;color:#d9e6f7;font-size:11px}.ab-footer-inner{display:flex;justify-content:space-between;align-items:center;gap:15px}.ab-footer a{color:#fff;font-weight:700}
+    .about-page a:focus-visible{outline:3px solid #80b8ff;outline-offset:4px}
+    @media(max-width:760px){.ab-nav{min-height:68px}.ab-hero{min-height:470px}.ab-hero-content{padding-block:78px 65px}.ab-hero h1{letter-spacing:-1.5px}.ab-intro{padding:72px 0}.ab-intro-grid{grid-template-columns:1fr;gap:38px}.ab-photo{height:340px}.ab-caption{right:10px}.ab-values{padding:70px 0}.ab-value-grid{grid-template-columns:1fr;gap:13px}.ab-card{min-height:0}.ab-closing{padding:65px 0}}
+    @media(max-width:420px){.ab-brand img{width:40px;height:40px}.ab-brand small{font-size:8px}.ab-home{padding:10px 12px}.ab-hero{min-height:430px}.ab-photo{height:285px}.ab-footer-inner{align-items:flex-start;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){.about-page *,.about-page *:before,.about-page *:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
 </head>
-<body class="subpage">
-
-  <header class="sub-header">
-    <a class="sub-brand" href="../index.html">
-      <span class="sub-brand-icon"><i data-lucide="graduation-cap"></i></span>
-      <span>GVHSS <small>MAKKARAPPARAMBA</small></span>
-    </a>
-    <a class="sub-home" href="../index.html"><i data-lucide="arrow-left"></i> Home</a>
+<body class="about-page">
+  <header class="ab-header">
+    <div class="ab-container ab-nav">
+      <a class="ab-brand" href="../index.html" aria-label="GVHSS Makkaraparamba home">
+        <img src="../assets/images/logo.png" alt="">
+        <span>GVHSS<small>MAKKARAPPARAMBA</small></span>
+      </a>
+      <a class="ab-home" href="../index.html"><i data-lucide="arrow-left"></i> Back to Home</a>
+    </div>
   </header>
 
   <main>
-    <section class="sub-hero">
-      <div class="sub-hero-content">
-        <span class="sub-eyebrow">GET TO KNOW US</span>
-        <h1>About Our School</h1>
-        <p>A place to learn, grow, discover talents and build a bright future.</p>
-        <a href="#our-school" class="sub-button">Explore Our School <i data-lucide="arrow-down"></i></a>
+    <section class="ab-hero">
+      <div class="ab-container ab-hero-content">
+        <span class="ab-kicker">GET TO KNOW US</span>
+        <h1>A place to learn.<br> A future to shape.</h1>
+        <p>Welcome to GVHSS Makkaraparamba — a school community built around learning, curiosity, respect and growth.</p>
+        <a class="ab-primary" href="#our-school">Discover Our School <i data-lucide="arrow-down"></i></a>
       </div>
-      <img src="../assets/images/front.jpg" alt="Students learning in a classroom">
     </section>
 
-    <section class="sub-section" id="our-school">
-      <div class="sub-section-heading">
-        <span class="sub-eyebrow">WELCOME</span>
-        <h2>Learning Beyond Books</h2>
-        <p>Education is about knowledge, confidence, creativity and good values.</p>
-      </div>
-
-      <div class="sub-about-grid">
-        <div class="sub-about-text">
-          <h3>Our School Community</h3>
-          <p>GVHSS Makkaraparamba is a place where students can learn new things, share ideas and discover their abilities.</p>
-          <p>Along with classroom learning, school activities help students develop teamwork, leadership, creativity and confidence.</p>
-          <p>Our aim is to encourage every student to learn, participate and keep improving.</p>
+    <section class="ab-intro" id="our-school">
+      <div class="ab-container ab-intro-grid">
+        <div class="ab-photo-wrap">
+          <img class="ab-photo" src="../assets/images/school.png" alt="GVHSS Makkaraparamba school" loading="lazy">
+          <div class="ab-caption">GVHSS Makkaraparamba · Kerala</div>
         </div>
-        <img class="sub-rounded-image" src="../assets/images/1000750855.jpg" alt="Students learning together">
+        <div class="ab-copy">
+          <span class="ab-kicker">OUR SCHOOL</span>
+          <h2>Learning that goes <span>beyond books.</span></h2>
+          <p>At GVHSS Makkaraparamba, learning is about more than lessons and examinations. It is also about asking questions, sharing ideas and discovering what we are capable of.</p>
+          <p>We believe every student deserves the opportunity to learn, improve and move towards a bright future.</p>
+        </div>
       </div>
     </section>
 
-    <section class="sub-section sub-soft-section">
-      <div class="sub-section-heading">
-        <span class="sub-eyebrow">WHAT MATTERS</span>
-        <h2>Our School Values</h2>
-      </div>
-
-      <div class="sub-card-grid">
-        <article class="sub-info-card">
-          <span class="sub-card-icon"><i data-lucide="book-open"></i></span>
-          <h3>Learning</h3>
-          <p>Build knowledge and develop a love for learning.</p>
-        </article>
-        <article class="sub-info-card">
-          <span class="sub-card-icon"><i data-lucide="handshake"></i></span>
-          <h3>Teamwork</h3>
-          <p>Learn to respect others, work together and help friends.</p>
-        </article>
-        <article class="sub-info-card">
-          <span class="sub-card-icon"><i data-lucide="lightbulb"></i></span>
-          <h3>Creativity</h3>
-          <p>Explore ideas, ask questions and try new things.</p>
-        </article>
+    <section class="ab-values">
+      <div class="ab-container">
+        <div class="ab-values-heading">
+          <span class="ab-kicker">WHAT GUIDES US</span>
+          <h2>Values for every day</h2>
+          <p>Simple values help create a positive place to learn and grow together.</p>
+        </div>
+        <div class="ab-value-grid">
+          <article class="ab-card">
+            <span class="ab-icon"><i data-lucide="book-open"></i></span>
+            <h3>Keep Learning</h3>
+            <p>Stay curious, ask questions and build knowledge one step at a time.</p>
+          </article>
+          <article class="ab-card">
+            <span class="ab-icon"><i data-lucide="users"></i></span>
+            <h3>Respect Everyone</h3>
+            <p>Listen to others, value different ideas and treat everyone with kindness.</p>
+          </article>
+          <article class="ab-card">
+            <span class="ab-icon"><i data-lucide="lightbulb"></i></span>
+            <h3>Think Creatively</h3>
+            <p>Explore ideas, solve problems and be open to discovering new possibilities.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="sub-cta">
-      <h2>Discover Life at Our School</h2>
-      <p>Explore the special moments and activities shared by our school community.</p>
-      <a class="sub-button" href="../index.html#memories">View School Memories <i data-lucide="arrow-up-right"></i></a>
+    <section class="ab-closing">
+      <div class="ab-container ab-closing-inner">
+        <h2>Every day is a chance to grow.</h2>
+        <p>Thank you for taking the time to learn about GVHSS Makkaraparamba.</p>
+        <a class="ab-primary" href="../index.html">Explore the Homepage <i data-lucide="arrow-up-right"></i></a>
+      </div>
     </section>
   </main>
 
-  <footer class="sub-footer">
-    <p>© <span class="current-year"></span> GVHSS Makkaraparamba</p>
-    <a href="../index.html">Back to Home</a>
+  <footer class="ab-footer">
+    <div class="ab-container ab-footer-inner">
+      <span>© <span id="current-year"></span> GVHSS Makkaraparamba</span>
+      <a href="../index.html">Back to Home</a>
+    </div>
   </footer>
 
-  <button class="sub-whatsapp" aria-label="Contact the school on WhatsApp" onclick="openSchoolWhatsApp()">
-    <i data-lucide="message-circle"></i><span>WhatsApp</span>
-  </button>
-
   <script>
-    const SCHOOL_WHATSAPP_NUMBER = "91XXXXXXXXXX";
-    function openSchoolWhatsApp() {
-      if (!/^\d{10,15}$/.test(SCHOOL_WHATSAPP_NUMBER)) {
-        alert("Please add the school's WhatsApp number in this page's code.");
-        return;
-      }
-      window.open(
-        "https://wa.me/" + SCHOOL_WHATSAPP_NUMBER + "?text=" +
-        encodeURIComponent("Hello, I would like to know more about GVHSS Makkaraparamba."),
-        "_blank",
-        "noopener"
-      );
-    }
-    document.querySelector(".current-year").textContent = new Date().getFullYear();
-    lucide.createIcons();
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+    if (window.lucide) lucide.createIcons();
   </script>
 </body>
 </html>
