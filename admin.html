@@ -81,10 +81,26 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{width:min(1120px
 <script>
 const $=s=>document.querySelector(s);let content=null;let pendingImages=[];let imageChanges={};
 function setPath(obj,path,value){const keys=path.split(".");let target=obj;for(let i=0;i<keys.length-1;i++)target=target[keys[i]]??(target[keys[i]]={});target[keys.at(-1)]=value}
-function getPath(obj,path){return path.split(".").reduce((v,k)=>v?.[k],"")}
+function getPath(obj,path){return path.split(".").reduce((v,k)=>v==null?undefined:v[k],obj)}
 async function loadContent(){const r=await fetch("/data/site-content.json",{cache:"no-store"});if(!r.ok)throw new Error("Could not load website settings.");content=await r.json();renderCurrentGallery();renderHeroPreview();document.querySelectorAll("[data-path]").forEach(el=>{const value=getPath(content,el.dataset.path);if(el.type==="checkbox")el.checked=Boolean(value);else el.value=value||""});renderHeroPreview()}
 async function login(password){const r=await fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Login failed.");}
 $("#login-form").addEventListener("submit",async e=>{e.preventDefault();const b=$("#login-btn");b.disabled=true;b.textContent="Checking…";$("#login-error").textContent="";try{await login($("#password").value);await loadContent();$("#login").style.display="none";$("#panel").style.display="block"}catch(err){$("#login-error").textContent=err.message}finally{b.disabled=false;b.textContent="Unlock Admin Panel"}});
+
+// Each section starts in view mode. Click Edit to unlock only that section.
+document.querySelectorAll(".group").forEach(group=>{
+ const edit=document.createElement("button");
+ edit.type="button"; edit.className="btn secondary section-edit";
+ edit.textContent="Edit this section";
+ group.insertBefore(edit,group.children[2]||null);
+ const controls=[...group.querySelectorAll("[data-path],[data-image],#gallery-files")];
+ controls.forEach(el=>{if(el.type==="checkbox"||el.type==="file")el.disabled=true;else el.readOnly=true;});
+ edit.addEventListener("click",()=>{
+  const enabled=edit.dataset.editing!=="true";
+  edit.dataset.editing=String(enabled);
+  edit.textContent=enabled?"Done editing":"Edit this section";
+  controls.forEach(el=>{if(el.type==="checkbox"||el.type==="file")el.disabled=!enabled;else el.readOnly=!enabled;});
+ });
+});
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".group").forEach(x=>x.classList.toggle("active",x.dataset.group===btn.dataset.tab))}));
 document.querySelectorAll("[data-path]").forEach(el=>el.addEventListener(el.type==="checkbox"?"change":"input",()=>{setPath(content,el.dataset.path,el.type==="checkbox"?el.checked:el.value.trim());renderHeroPreview()}));
 document.querySelectorAll("[data-image]").forEach(el=>el.addEventListener("change",async()=>{const f=el.files?.[0];if(!f)return;if(f.size>3*1024*1024){alert("Choose an image smaller than 3 MB.");el.value="";return}imageChanges[el.dataset.image]=await readFile(f)}));
