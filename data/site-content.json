@@ -1,0 +1,38 @@
+{
+  "whatsappNumber": "",
+  "home": {
+    "heroEyebrow": "Welcome to our school",
+    "heroTitle": "Learn together.\nGrow together.",
+    "heroDescription": "Welcome to GVHSS Makkaraparamba. We learn new things, share ideas, build confidence and prepare for the future.",
+    "heroNoteTitle": "A place to learn and grow",
+    "heroNoteSubtitle": "Every student matters.",
+    "welcomeEyebrow": "About our school",
+    "welcomeTitle": "A school for everyone.",
+    "welcomeLead": "School is a place to learn, ask questions and discover what we enjoy.",
+    "welcomeBody": "We want students to learn new skills, respect others, develop their abilities and do their best. Every day is a chance to learn something new.",
+    "highlightsEyebrow": "School life",
+    "highlightsTitle": "Learn new things.\nTry your best.",
+    "highlightsDescription": "School is not only about books. It is also about friendship, activities and working together.",
+    "quote": "Keep learning, keep trying and help each other grow.",
+    "galleryEyebrow": "School gallery",
+    "galleryTitle": "Our school, in moments.",
+    "galleryDescription": "Explore moments and memories from GVHSS Makkaraparamba. Photos will be added here soon.",
+    "contactEyebrow": "Contact us",
+    "contactTitle": "How can we help you?",
+    "contactDescription": "Have a question about the school? Send a message to the Headmaster (HM) on WhatsApp."
+  },
+  "about": {
+    "heroKicker": "GET TO KNOW US",
+    "heroTitle": "A place to learn. A future to shape.",
+    "heroDescription": "Welcome to GVHSS Makkaraparamba — a school community built around learning, curiosity, respect and growth.",
+    "introTitle": "Learning that goes beyond books.",
+    "introParagraph1": "At GVHSS Makkaraparamba, learning is about more than lessons and examinations. It is also about asking questions, sharing ideas and discovering what we are capable of.",
+    "introParagraph2": "We believe every student deserves the opportunity to learn, improve and move towards a bright future."
+  },
+  "gallery": [],
+  "images": {
+    "hero": "/assets/images/school.png",
+    "welcome": "/assets/images/school.png",
+    "about": "/assets/images/school.png"
+  }
+}
