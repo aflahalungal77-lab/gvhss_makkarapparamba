@@ -30,6 +30,8 @@ module.exports = async function handler(req, res) {
     if (!content || typeof content !== "object") return res.status(400).json({ error: "Missing website content." });
     const uploads = Array.isArray(body.uploads) ? body.uploads : [];
     if (uploads.length > 15) return res.status(400).json({ error: "Upload up to 15 images at a time." });
+    const totalUploadChars = uploads.reduce((sum, file) => sum + String(file.data || "").length, 0);
+    if (totalUploadChars > 4_000_000) return res.status(413).json({ error: "Please publish fewer or smaller images at a time (about 3 MB total per save)." });
     const imagePaths = {};
     const galleryAdded = [];
     for (const file of uploads) {
