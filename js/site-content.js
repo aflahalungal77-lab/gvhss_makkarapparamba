@@ -11,9 +11,11 @@
       if (el && typeof value === "string") el.textContent = value;
     };
     if (document.body.id === "top") {
-      setText(".topbar-inner > span", "GVHSS MAKKARAPPARAMBA");
+      setText(".topbar-inner > span", (data.siteName || "GVHSS Makkaraparamba").toUpperCase());
       setText(".hero .eyebrow", home.heroEyebrow);
       setText(".hero h1", home.heroTitle);
+      const heroHeading = document.querySelector(".hero h1");
+      if (heroHeading) heroHeading.style.whiteSpace = "pre-line";
       setText(".hero-description", home.heroDescription);
       setText(".hero-note strong", home.heroNoteTitle);
       setText(".hero-note small", home.heroNoteSubtitle);
@@ -24,6 +26,10 @@
       setText(".section-heading .eyebrow", home.highlightsEyebrow);
       setText(".section-heading h2", home.highlightsTitle);
       setText(".section-heading > p", home.highlightsDescription);
+      [1,2,3,4].forEach(n => {
+        const card = document.querySelector(".feature-card:nth-child(" + n + ")");
+        if (card) { setText(".feature-card:nth-child(" + n + ") h3", home["feature" + n + "Title"]); setText(".feature-card:nth-child(" + n + ") p", home["feature" + n + "Description"]); }
+      });
       setText(".quote-content blockquote", home.quote);
       setText(".gallery-preview .eyebrow", home.galleryEyebrow);
       setText(".gallery-preview h2", home.galleryTitle);
@@ -31,6 +37,10 @@
       setText(".contact-copy .eyebrow", home.contactEyebrow);
       setText(".contact-copy h2", home.contactTitle);
       setText(".contact-copy > p", home.contactDescription);
+      const visibility = data.visibility || {};
+      [["highlights","#highlights"],["quote",".quote-band"],["gallery","#gallery"],["contact","#contact"]].forEach(([key,selector]) => { const section=document.querySelector(selector); if(section) section.hidden=visibility[key]===false; });
+      if (data.theme) { const root=document.documentElement; if(data.theme.primary) root.style.setProperty("--blue",data.theme.primary); if(data.theme.navy) root.style.setProperty("--navy",data.theme.navy); if(data.theme.pale) root.style.setProperty("--blue-pale",data.theme.pale); }
+      const galleryTitle = data.galleryTitle || "Our School Gallery";
       const hero = document.querySelector(".hero-photo");
       if (hero && data.images?.hero) hero.style.backgroundImage = "url('" + data.images.hero + "')";
       const welcome = document.querySelector(".welcome-image");
@@ -52,7 +62,6 @@
       if (photo && data.images?.about) photo.src = data.images.about;
     }
     if (location.pathname.endsWith("/pages/gallery.html")) {
-      setText(".hero .eyebrow", "GVHSS Makkaraparamba");
       setText(".hero h1", data.galleryTitle || "Our School Gallery");
       setText(".intro", data.galleryDescription || "A place for the moments, memories and experiences that make our school special.");
       const wrap = document.querySelector(".gallery-wrap");
