@@ -14,7 +14,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=0, s-maxage=30, stale-while-revalidate=300"
+          "value": "no-store"
         },
         {
           "key": "Content-Type",
@@ -48,6 +48,24 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/pages/news",
+      "destination": "/pages/news.html"
+    },
+    {
+      "source": "/pages/news/",
+      "destination": "/pages/news.html"
+    },
+    {
+      "source": "/news",
+      "destination": "/pages/news.html"
+    },
+    {
+      "source": "/news/",
+      "destination": "/pages/news.html"
     }
   ]
 }
