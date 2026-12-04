@@ -60,5 +60,16 @@
     "navy": "#192f70",
     "pale": "#f5f6ff"
   },
-  "news": []
+  "news": [
+    {
+      "id": "news-1796396781778-ldbsif",
+      "title": "Sports Day",
+      "category": "Announcement",
+      "date": "2026-12-04",
+      "summary": "A Sports Day is coming..",
+      "body": "A Sports Day is coming..",
+      "status": "published",
+      "pinned": false
+    }
+  ]
 }
