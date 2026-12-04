@@ -85,25 +85,6 @@
       frame.className = "gallery-image-frame";
       frame.appendChild(image);
       card.appendChild(frame);
-      if (!homeCard) {
-        const meta = document.createElement("div");
-        meta.className = "gallery-post-meta";
-        const mark = document.createElement("span");
-        mark.className = "gallery-avatar";
-        mark.textContent = "GV";
-        const identity = document.createElement("span");
-        identity.className = "gallery-identity";
-        const name = document.createElement("strong");
-        name.textContent = "GVHSS Makkaraparamba";
-        const sub = document.createElement("small");
-        sub.textContent = "School moments";
-        identity.append(name, sub);
-        const number = document.createElement("span");
-        number.className = "gallery-post-number";
-        number.textContent = String(index + 1).padStart(2, "0");
-        meta.append(mark, identity, number);
-        card.appendChild(meta);
-      }
       return card;
     };
     const enableGalleryRail = (rail, previous, next) => {
