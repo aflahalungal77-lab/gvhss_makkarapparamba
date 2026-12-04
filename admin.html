@@ -32,7 +32,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{width:min(1120px
 <div class="panel-head"><div><h1>Website settings</h1><p class="muted">Edit content, update contact details and manage school photos.</p></div><div class="actions"><button class="btn secondary" id="logout">Log out</button><button class="btn" id="save">Save & Publish</button></div></div>
 <div class="layout">
 <nav class="side" aria-label="Admin sections">
-<button class="tab active" data-tab="home">Homepage</button><button class="tab" data-tab="about">About page</button><button class="tab" data-tab="contact">Contact</button><button class="tab" data-tab="design">Design</button><button class="tab" data-tab="images">Images</button><button class="tab" data-tab="gallery">Gallery</button>
+<button class="tab active" data-tab="home">Homepage</button><button class="tab" data-tab="about">About page</button><button class="tab" data-tab="contact">Contact</button><button class="tab" data-tab="design">Design</button><button class="tab" data-tab="images">Images</button><button class="tab" data-tab="gallery">Gallery</button><button class="tab" data-tab="news">News</button>
 </nav>
 <div class="content">
 <section class="group active" data-group="home"><h2>Homepage content</h2><p>Update the main messages visitors see on the homepage.</p><div class="live-preview"><div class="live-preview-label">Current live homepage · Hero preview</div><div class="hero-preview" id="hero-live-preview"><div><small id="hero-preview-eyebrow"></small><h3 id="hero-preview-title"></h3><p id="hero-preview-description"></p></div></div></div>
@@ -71,7 +71,22 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{width:min(1120px
 <div class="field"><label>Homepage hero image</label><input type="file" accept="image/jpeg,image/png,image/webp" data-image="hero"></div><div class="field"><label>Homepage About image</label><input type="file" accept="image/jpeg,image/png,image/webp" data-image="welcome"></div><div class="field"><label>About page image</label><input type="file" accept="image/jpeg,image/png,image/webp" data-image="about"></div>
 <div class="note">Image uploads are published to the website repository. Keep each image under 3 MB. For multiple photos, keep the combined upload around 3 MB per publish.</div>
 </section>
-<section class="group" data-group="gallery"><h2>School gallery</h2><p>Add several school photos. They will appear on the public Gallery page after publishing.</p>
+<section class="group" data-group="news">
+<h2>School news</h2><p>Create and manage official school announcements, achievements, examination updates and important events.</p>
+<div class="live-preview"><div class="live-preview-label">News editor</div><div style="padding:16px">
+<div class="grid">
+<div class="field wide"><label for="news-title">News title</label><input id="news-title" maxlength="120" placeholder="Enter a clear news headline"></div>
+<div class="field"><label for="news-category">Category</label><select id="news-category"><option>Announcement</option><option>Examination</option><option>Achievement</option><option>Event</option><option>General News</option></select></div>
+<div class="field"><label for="news-date">Publication date</label><input id="news-date" type="date"></div>
+<div class="field wide"><label for="news-summary">Short description</label><textarea id="news-summary" maxlength="280" placeholder="A short summary for the news card"></textarea></div>
+<div class="field wide"><label for="news-body">Full news content</label><textarea id="news-body" style="min-height:180px" placeholder="Write the complete verified school news here"></textarea></div>
+<div class="field"><label for="news-status">Status</label><select id="news-status"><option value="published">Publish</option><option value="draft">Save as draft</option></select></div>
+<div class="field"><label><input type="checkbox" id="news-pinned"> Pin this news to the top</label></div>
+</div>
+<div class="actions"><button type="button" class="btn" id="news-add">Add news</button><button type="button" class="btn secondary" id="news-cancel" hidden>Cancel edit</button></div>
+<p class="muted" id="news-editor-status"></p></div></div>
+<div class="live-preview"><div class="live-preview-label">Existing news · edit or remove</div><div id="admin-news-list" style="padding:14px"></div></div>
+</section><section class="group" data-group="gallery"><h2>School gallery</h2><p>Add several school photos. They will appear on the public Gallery page after publishing.</p>
 <div class="live-preview"><div class="live-preview-label">Currently published gallery photos</div><div id="current-gallery" class="gallery-preview-grid"></div><div class="preview-empty" id="gallery-empty" hidden>No gallery photos are currently published on the live website.</div></div><div class="upload"><div class="field"><label for="gallery-files">Select photos</label><input id="gallery-files" type="file" accept="image/jpeg,image/png,image/webp" multiple></div><p class="muted">JPG, PNG or WebP · maximum 3 MB per photo · about 3 MB total per publish.</p><div id="gallery-previews" class="previews"></div></div>
 <div class="status" id="gallery-count"></div>
 </section>
@@ -82,7 +97,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{width:min(1120px
 const $=s=>document.querySelector(s);let content=null;let pendingImages=[];let imageChanges={};
 function setPath(obj,path,value){const keys=path.split(".");let target=obj;for(let i=0;i<keys.length-1;i++)target=target[keys[i]]??(target[keys[i]]={});target[keys.at(-1)]=value}
 function getPath(obj,path){return path.split(".").reduce((v,k)=>v==null?undefined:v[k],obj)}
-async function loadContent(){const r=await fetch("/data/site-content.json",{cache:"no-store"});if(!r.ok)throw new Error("Could not load website settings.");content=await r.json();renderCurrentGallery();renderHeroPreview();document.querySelectorAll("[data-path]").forEach(el=>{const value=getPath(content,el.dataset.path);if(el.type==="checkbox")el.checked=Boolean(value);else el.value=value||""});renderHeroPreview()}
+async function loadContent(){const r=await fetch("/data/site-content.json",{cache:"no-store"});if(!r.ok)throw new Error("Could not load website settings.");content=await r.json();renderCurrentGallery();renderHeroPreview();renderAdminNews();document.querySelectorAll("[data-path]").forEach(el=>{const value=getPath(content,el.dataset.path);if(el.type==="checkbox")el.checked=Boolean(value);else el.value=value||""});renderHeroPreview()}
 async function login(password){const r=await fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Login failed.");}
 $("#login-form").addEventListener("submit",async e=>{e.preventDefault();const b=$("#login-btn");b.disabled=true;b.textContent="Checking…";$("#login-error").textContent="";try{await login($("#password").value);await loadContent();$("#login").style.display="none";$("#panel").style.display="block"}catch(err){$("#login-error").textContent=err.message}finally{b.disabled=false;b.textContent="Unlock Admin Panel"}});
 
@@ -119,6 +134,35 @@ function renderHeroPreview(){const h=content?.home||{};$("#hero-preview-eyebrow"
 function readFile(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve({name:file.name,type:file.type,data:String(r.result).split(",")[1]});r.onerror=reject;r.readAsDataURL(file)})}
 $("#gallery-files").addEventListener("change",async e=>{pendingImages=[];$("#gallery-previews").innerHTML="";for(const file of [...e.target.files]){if(file.size>3*1024*1024){alert(file.name+" is larger than 3 MB and was skipped.");continue}const item=await readFile(file);pendingImages.push(item);const box=document.createElement("div");box.className="preview";const img=document.createElement("img");img.src="data:"+item.type+";base64,"+item.data;img.alt=file.name;const label=document.createElement("span");label.textContent=file.name;label.style.cssText="display:block;font-size:10px;margin-top:5px;overflow-wrap:anywhere";box.append(img,label);$("#gallery-previews").append(box)}$("#gallery-count").textContent=pendingImages.length+" photo(s) ready to upload."});
 $("#save").addEventListener("click",async()=>{const b=$("#save");b.disabled=true;b.textContent="Publishing…";$("#save-status").textContent="Uploading changes to GitHub…";try{const uploads=[...Object.entries(imageChanges).map(([key,file])=>({...file,key})),...pendingImages];const r=await fetch("/api/admin/publish",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({content,uploads})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Publishing failed.");content=d.content||content;renderCurrentGallery();renderHeroPreview();imageChanges={};pendingImages=[];$("#gallery-files").value="";$("#gallery-previews").innerHTML="";$("#gallery-count").textContent="";$("#save-status").textContent=d.message||"Published successfully."; }catch(err){$("#save-status").textContent=err.message;$("#save-status").style.color="#b33a3a"}finally{b.disabled=false;b.textContent="Save & Publish"}});
+
+const newsTitle=$("#news-title"),newsCategory=$("#news-category"),newsDate=$("#news-date"),newsSummary=$("#news-summary"),newsBody=$("#news-body"),newsStatus=$("#news-status"),newsPinned=$("#news-pinned");
+let editingNewsId=null;
+newsDate.value=new Date().toISOString().slice(0,10);
+function renderAdminNews(){
+ const wrap=$("#admin-news-list");if(!wrap)return;wrap.innerHTML="";
+ const items=Array.isArray(content?.news)?content.news:[];
+ if(!items.length){wrap.textContent="No news added yet.";return;}
+ [...items].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).forEach(item=>{
+  const row=document.createElement("div");row.style.cssText="display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)";
+  const info=document.createElement("div");const title=document.createElement("strong");title.textContent=item.title||"Untitled";title.style.display="block";
+  const meta=document.createElement("small");meta.textContent=(item.category||"News")+" · "+(item.date||"")+" · "+(item.status||"draft")+(item.pinned?" · Pinned":"");meta.style.color="var(--muted)";info.append(title,meta);
+  const actions=document.createElement("div");actions.className="actions";
+  const edit=document.createElement("button");edit.className="btn secondary";edit.type="button";edit.textContent="Edit";edit.addEventListener("click",()=>{editingNewsId=item.id;newsTitle.value=item.title||"";newsCategory.value=item.category||"General News";newsDate.value=item.date||"";newsSummary.value=item.summary||"";newsBody.value=item.body||"";newsStatus.value=item.status||"draft";newsPinned.checked=!!item.pinned;$("#news-add").textContent="Update news";$("#news-cancel").hidden=false;newsTitle.focus()});
+  const remove=document.createElement("button");remove.className="btn danger";remove.type="button";remove.textContent="Delete";remove.addEventListener("click",()=>{if(confirm("Delete this news item?")){content.news=content.news.filter(n=>n.id!==item.id);renderAdminNews();$("#news-editor-status").textContent="News removed. Click Save & Publish to apply the change."}});
+  actions.append(edit,remove);row.append(info,actions);wrap.append(row);
+ });
+}
+function resetNewsEditor(){editingNewsId=null;newsTitle.value="";newsCategory.value="Announcement";newsDate.value=new Date().toISOString().slice(0,10);newsSummary.value="";newsBody.value="";newsStatus.value="published";newsPinned.checked=false;$("#news-add").textContent="Add news";$("#news-cancel").hidden=true}
+$("#news-add").addEventListener("click",()=>{
+ const title=newsTitle.value.trim(),summary=newsSummary.value.trim(),body=newsBody.value.trim(),date=newsDate.value;
+ if(!title||!summary||!body||!date){$("#news-editor-status").textContent="Please complete the title, date, short description and full news content.";return}
+ const item={id:editingNewsId||("news-"+Date.now()+"-"+Math.random().toString(36).slice(2,8)),title,category:newsCategory.value,date,summary,body,status:newsStatus.value,pinned:newsPinned.checked};
+ content.news=Array.isArray(content.news)?content.news:[];
+ const index=content.news.findIndex(n=>n.id===editingNewsId);
+ if(index>=0)content.news[index]=item;else content.news.push(item);
+ resetNewsEditor();renderAdminNews();$("#news-editor-status").textContent="News updated locally. Click Save & Publish to publish it.";
+});
+$("#news-cancel").addEventListener("click",resetNewsEditor);
 $("#logout").addEventListener("click",async()=>{await fetch("/api/admin/logout",{method:"POST"});$("#panel").style.display="none";$("#login").style.display="block";$("#password").value=""});
 </script>
 </body></html>
