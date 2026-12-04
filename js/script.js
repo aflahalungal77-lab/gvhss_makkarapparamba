@@ -1,13 +1,9 @@
 /* GVHSS Makkaraparamba — website interactions */
-document.addEventListener("DOMContentLoaded", async () => {
+document.addEventListener("DOMContentLoaded", () => {
   let HM_WHATSAPP_NUMBER = "";
-  try {
-    const response = await fetch("/data/site-content.json", { cache: "no-store" });
-    if (response.ok) {
-      const settings = await response.json();
-      HM_WHATSAPP_NUMBER = String(settings.whatsappNumber || "").replace(/\D/g, "");
-    }
-  } catch (_) {}
+  fetch("/data/site-content.json").then(response => response.ok ? response.json() : null).then(settings => {
+    if (settings) HM_WHATSAPP_NUMBER = String(settings.whatsappNumber || "").replace(/\D/g, "");
+  }).catch(() => {});
 
   if (window.lucide) window.lucide.createIcons();
   const year = document.getElementById("year");
