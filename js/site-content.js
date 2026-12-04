@@ -61,38 +61,94 @@
       const photo = document.querySelector(".ab-photo");
       if (photo && data.images?.about) photo.src = data.images.about;
     }
-    const galleryImages = Array.isArray(data.gallery) ? data.gallery.filter(src => typeof src === "string" && src.startsWith("/assets/images/")) : [];
-    const galleryStyle = document.createElement("style");
-    galleryStyle.textContent = ".photo-grid,.home-gallery-strip{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 16px;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x}.photo-grid{margin:8px 0 20px}.photo-card{flex:0 0 clamp(250px,34vw,390px);width:clamp(250px,34vw,390px);margin:0;overflow:hidden;border-radius:16px;background:#f3f7fc;scroll-snap-align:start}.photo-card img{display:block;width:100%;height:clamp(190px,26vw,280px);object-fit:cover;transition:transform .25s}.photo-card:hover img{transform:scale(1.03)}.home-gallery-strip{margin-top:24px}.home-gallery-strip a{flex:0 0 clamp(250px,34vw,390px);width:clamp(250px,34vw,390px);display:block;overflow:hidden;border-radius:15px;aspect-ratio:4/3;background:#f3f7fc;scroll-snap-align:start}.home-gallery-strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}.home-gallery-strip a:hover img{transform:scale(1.04)}.photo-grid::-webkit-scrollbar,.home-gallery-strip::-webkit-scrollbar{height:8px}.photo-grid::-webkit-scrollbar-thumb,.home-gallery-strip::-webkit-scrollbar-thumb{background:#c7d5e4;border-radius:20px}.photo-grid,.home-gallery-strip{scrollbar-width:thin;scrollbar-color:#c7d5e4 transparent}@media(max-width:600px){.photo-grid,.home-gallery-strip{gap:12px;padding-bottom:12px}.photo-card,.home-gallery-strip a{flex-basis:82vw;width:82vw}.photo-card img{height:230px}}";
-    document.head.appendChild(galleryStyle);
+    const galleryImages = Array.isArray(data.gallery)
+      ? data.gallery.filter(src => typeof src === "string" && /^\/?assets\/images\/[a-zA-Z0-9_./-]+$/.test(src))
+      : [];
+    const safeImagePath = src => src.startsWith("/") ? src : "/" + src;
+    const makeGalleryCard = (src, index, homeCard = false) => {
+      const card = document.createElement(homeCard ? "a" : "article");
+      card.className = homeCard ? "home-gallery-card" : "gallery-post";
+      if (homeCard) {
+        card.href = "/pages/gallery.html";
+        card.setAttribute("aria-label", "Open school gallery photo " + (index + 1));
+      }
+      const image = document.createElement("img");
+      image.src = safeImagePath(src);
+      image.alt = "GVHSS Makkaraparamba school photograph " + (index + 1);
+      image.loading = index < 2 ? "eager" : "lazy";
+      image.decoding = "async";
+      image.addEventListener("error", () => {
+        const parent = image.closest(".gallery-post, .home-gallery-card");
+        if (parent) parent.classList.add("image-unavailable");
+      }, { once: true });
+      const frame = document.createElement("span");
+      frame.className = "gallery-image-frame";
+      frame.appendChild(image);
+      card.appendChild(frame);
+      if (!homeCard) {
+        const meta = document.createElement("div");
+        meta.className = "gallery-post-meta";
+        const mark = document.createElement("span");
+        mark.className = "gallery-avatar";
+        mark.textContent = "GV";
+        const identity = document.createElement("span");
+        identity.className = "gallery-identity";
+        const name = document.createElement("strong");
+        name.textContent = "GVHSS Makkaraparamba";
+        const sub = document.createElement("small");
+        sub.textContent = "School moments";
+        identity.append(name, sub);
+        const number = document.createElement("span");
+        number.className = "gallery-post-number";
+        number.textContent = String(index + 1).padStart(2, "0");
+        meta.append(mark, identity, number);
+        card.appendChild(meta);
+      }
+      return card;
+    };
+    const enableGalleryRail = (rail, previous, next) => {
+      if (!rail) return;
+      const step = () => Math.max(rail.clientWidth * 0.78, 260);
+      previous?.addEventListener("click", () => rail.scrollBy({ left: -step(), behavior: "smooth" }));
+      next?.addEventListener("click", () => rail.scrollBy({ left: step(), behavior: "smooth" }));
+      const update = () => {
+        if (previous) previous.disabled = rail.scrollLeft <= 4;
+        if (next) next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+      };
+      rail.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      requestAnimationFrame(update);
+    };
 
-    // Show recent photos on the homepage as well as the full gallery page.
     if (document.body.id === "top") {
-      const section = document.querySelector("#gallery .gallery-preview-inner");
-      if (section && galleryImages.length) {
-        let strip = section.querySelector(".home-gallery-strip");
-        if (!strip) {
-          strip = document.createElement("div");
-          strip.className = "home-gallery-strip";
-          section.appendChild(strip);
-        }
-        strip.innerHTML = galleryImages.map((src, i) =>
-          '<a href="/pages/gallery.html" aria-label="Open school gallery"><img src="' + src.replace(/["<>]/g, "") + '" alt="GVHSS Makkaraparamba school photo ' + (i + 1) + '" loading="lazy"></a>'
-        ).join("");
+      const section = document.querySelector("#gallery");
+      const rail = section?.querySelector(".home-gallery-strip");
+      const count = section?.querySelector("[data-gallery-count]");
+      if (rail && galleryImages.length) {
+        rail.replaceChildren(...galleryImages.map((src, i) => makeGalleryCard(src, i, true)));
+        if (count) count.textContent = galleryImages.length + (galleryImages.length === 1 ? " photo" : " photos");
+        enableGalleryRail(rail, section.querySelector("[data-gallery-prev]"), section.querySelector("[data-gallery-next]"));
+      } else if (section && !galleryImages.length) {
+        const empty = section.querySelector(".home-gallery-empty");
+        if (empty) empty.hidden = false;
+        if (count) count.textContent = "Photos coming soon";
       }
     }
 
-    if (location.pathname.endsWith("/pages/gallery.html")) {
+    if (location.pathname.endsWith("/pages/gallery.html") || location.pathname.endsWith("/pages/gallery")) {
       setText(".hero h1", data.galleryTitle || "Our School Gallery");
       setText(".intro", data.galleryDescription || "A place for the moments, memories and experiences that make our school special.");
-      const wrap = document.querySelector(".gallery-wrap");
-      if (wrap && galleryImages.length) {
-        wrap.innerHTML = '<div class="photo-grid">' + galleryImages.map((src, i) =>
-          '<figure class="photo-card"><img src="' + src.replace(/["<>]/g, "") + '" alt="GVHSS Makkaraparamba school photo ' + (i + 1) + '" loading="lazy"></figure>'
-        ).join("") + '</div>';
-      } else if (wrap) {
-        const empty = wrap.querySelector(".empty");
-        if (empty) empty.hidden = false;
+      const rail = document.querySelector(".gallery-posts");
+      const count = document.querySelector("[data-gallery-count]");
+      const empty = document.querySelector(".gallery-empty");
+      if (rail && galleryImages.length) {
+        rail.replaceChildren(...galleryImages.map((src, i) => makeGalleryCard(src, i)));
+        if (count) count.textContent = galleryImages.length + (galleryImages.length === 1 ? " photo" : " photos");
+        if (empty) empty.hidden = true;
+        enableGalleryRail(rail, document.querySelector("[data-gallery-prev]"), document.querySelector("[data-gallery-next]"));
+      } else if (empty) {
+        empty.hidden = false;
+        if (count) count.textContent = "Photos coming soon";
       }
     }
   } catch (error) {
