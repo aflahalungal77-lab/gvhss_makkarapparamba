@@ -60,16 +60,5 @@
     "navy": "#192f70",
     "pale": "#f5f6ff"
   },
-  "news": [
-    {
-      "id": "news-1796390514769-iwpr9d",
-      "title": "Sports day is coming..",
-      "category": "Announcement",
-      "date": "2026-12-04",
-      "summary": "A sports day is coming",
-      "body": "school sports day is coming..happiest day in one educational year.Many students are participating in this sports day",
-      "status": "published",
-      "pinned": true
-    }
-  ]
+  "news": []
 }
