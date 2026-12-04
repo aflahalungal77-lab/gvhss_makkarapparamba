@@ -2,7 +2,7 @@
   const fallback = {};
   try {
     const response = await fetch("/data/site-content.json", { cache: "no-store" });
-    if (!response.ok) return;
+    if (!response.ok) throw new Error("Site content request failed: " + response.status);
     const data = await response.json();
     const home = data.home || {};
     const about = data.about || {};
@@ -136,7 +136,7 @@
     }
 
     if (location.pathname.endsWith("/pages/gallery.html") || location.pathname.endsWith("/pages/gallery")) {
-      setText(".hero h1", data.galleryTitle || "Our School Gallery");
+      setText(".gallery-hero h1", data.galleryTitle || "Our School Gallery");
       setText(".intro", data.galleryDescription || "A place for the moments, memories and experiences that make our school special.");
       const rail = document.querySelector(".gallery-posts");
       const count = document.querySelector("[data-gallery-count]");
@@ -153,5 +153,15 @@
     }
   } catch (error) {
     console.warn("Website content could not be loaded.", error);
+    const galleryEmpty = document.querySelector(".gallery-empty");
+    const homeEmpty = document.querySelector(".home-gallery-empty");
+    const galleryCount = document.querySelector(".gallery-page [data-gallery-count]");
+    const homeCount = document.querySelector("#gallery [data-gallery-count]");
+    if (galleryEmpty) galleryEmpty.hidden = false;
+    if (homeEmpty) homeEmpty.hidden = false;
+    if (galleryCount) galleryCount.textContent = "Gallery temporarily unavailable";
+    if (homeCount) homeCount.textContent = "Gallery temporarily unavailable";
+    const rail = document.querySelector(".gallery-posts");
+    if (rail) rail.replaceChildren();
   }
 })();
