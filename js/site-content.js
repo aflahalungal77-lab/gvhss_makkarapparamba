@@ -61,17 +61,38 @@
       const photo = document.querySelector(".ab-photo");
       if (photo && data.images?.about) photo.src = data.images.about;
     }
+    const galleryImages = Array.isArray(data.gallery) ? data.gallery.filter(src => typeof src === "string" && src.startsWith("/assets/images/")) : [];
+    const galleryStyle = document.createElement("style");
+    galleryStyle.textContent = ".photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.photo-card{margin:0;overflow:hidden;border-radius:18px;background:#f3f7fc;min-height:180px}.photo-card img{display:block;width:100%;height:260px;object-fit:cover;transition:transform .25s}.photo-card:hover img{transform:scale(1.03)}.home-gallery-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}.home-gallery-strip a{display:block;overflow:hidden;border-radius:15px;aspect-ratio:4/3;background:#f3f7fc}.home-gallery-strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}.home-gallery-strip a:hover img{transform:scale(1.04)}@media(max-width:600px){.home-gallery-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}";
+    document.head.appendChild(galleryStyle);
+
+    // Show recent photos on the homepage as well as the full gallery page.
+    if (document.body.id === "top") {
+      const section = document.querySelector("#gallery .gallery-preview-inner");
+      if (section && galleryImages.length) {
+        let strip = section.querySelector(".home-gallery-strip");
+        if (!strip) {
+          strip = document.createElement("div");
+          strip.className = "home-gallery-strip";
+          section.appendChild(strip);
+        }
+        strip.innerHTML = galleryImages.slice(0, 3).map((src, i) =>
+          '<a href="/pages/gallery.html" aria-label="Open school gallery"><img src="' + src.replace(/["<>]/g, "") + '" alt="GVHSS Makkaraparamba school photo ' + (i + 1) + '" loading="lazy"></a>'
+        ).join("");
+      }
+    }
+
     if (location.pathname.endsWith("/pages/gallery.html")) {
       setText(".hero h1", data.galleryTitle || "Our School Gallery");
       setText(".intro", data.galleryDescription || "A place for the moments, memories and experiences that make our school special.");
       const wrap = document.querySelector(".gallery-wrap");
-      if (wrap && Array.isArray(data.gallery) && data.gallery.length) {
-        wrap.innerHTML = '<div class="photo-grid">' + data.gallery.map((src, i) =>
-          '<figure class="photo-card"><img src="' + String(src).replace(/["<>]/g, "") + '" alt="GVHSS Makkaraparamba school photo ' + (i + 1) + '" loading="lazy"></figure>'
+      if (wrap && galleryImages.length) {
+        wrap.innerHTML = '<div class="photo-grid">' + galleryImages.map((src, i) =>
+          '<figure class="photo-card"><img src="' + src.replace(/["<>]/g, "") + '" alt="GVHSS Makkaraparamba school photo ' + (i + 1) + '" loading="lazy"></figure>'
         ).join("") + '</div>';
-        const style = document.createElement("style");
-        style.textContent = ".photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.photo-card{margin:0;overflow:hidden;border-radius:18px;background:#f3f7fc}.photo-card img{display:block;width:100%;height:260px;object-fit:cover}.photo-card:hover img{transform:scale(1.03);transition:transform .25s}";
-        document.head.appendChild(style);
+      } else if (wrap) {
+        const empty = wrap.querySelector(".empty");
+        if (empty) empty.hidden = false;
       }
     }
   } catch (error) {
