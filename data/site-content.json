@@ -37,7 +37,9 @@
     "introParagraph1": "At GVHSS Makkaraparamba, learning is about more than lessons and examinations. It is also about asking questions, sharing ideas and discovering what we are capable of.",
     "introParagraph2": "We believe every student deserves the opportunity to learn, improve and move towards a bright future."
   },
-  "gallery": [],
+  "gallery": [
+    "/assets/images/gallery/7d7948a7-bc7d-4ed6-b183-9e3a6391ea38.webp"
+  ],
   "images": {
     "hero": "/assets/images/school.png",
     "welcome": "/assets/images/school.png",
