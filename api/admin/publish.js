@@ -37,9 +37,9 @@ module.exports = async function handler(req, res) {
     for (const file of uploads) {
       const type = String(file.type || "");
       const ext = ({ "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp" })[type];
-      if (!ext || typeof file.data !== "string" || file.data.length > 4_200_000) return res.status(400).json({ error: "Use JPG, PNG or WebP images under 3 MB each." });
+      if (!ext || typeof file.data !== "string" || file.data.length > 4_200_000) return res.status(400).json({ error: "Use JPG, PNG or WebP images up to 5 MB before automatic optimization." });
       const bytes = Buffer.from(file.data, "base64");
-      if (bytes.length > 3 * 1024 * 1024) return res.status(400).json({ error: "Each image must be under 3 MB." });
+      if (bytes.length > 3 * 1024 * 1024) return res.status(400).json({ error: "Each optimized image must be under 3 MB." });
       const name = crypto.randomUUID() + "." + ext;
       const path = "assets/images/" + (file.key ? "managed/" : "gallery/") + name;
       await putFile(path, bytes, "Admin: upload school website image " + name);
