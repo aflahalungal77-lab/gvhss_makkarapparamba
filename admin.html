@@ -69,7 +69,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{width:min(1120px
 <div class="field"><label>Gallery page heading</label><input data-path="galleryTitle"></div><div class="field"><label>Gallery page description</label><textarea data-path="galleryDescription"></textarea></div></section>
 <section class="group" data-group="images"><h2>Website images</h2><p>Choose replacement images for the main homepage and About page. Use JPG, PNG or WebP.</p>
 <div class="field"><label>Homepage hero image</label><input type="file" accept="image/jpeg,image/png,image/webp" data-image="hero"></div><div class="field"><label>Homepage About image</label><input type="file" accept="image/jpeg,image/png,image/webp" data-image="welcome"></div><div class="field"><label>About page image</label><input type="file" accept="image/jpeg,image/png,image/webp" data-image="about"></div>
-<div class="note">Image uploads are published to the website repository. Keep each image under 3 MB. For multiple photos, keep the combined upload around 3 MB per publish.</div>
+<div class="note">Image uploads are published to the website repository. Choose images up to 5 MB each. Large images are automatically optimized before upload to keep publishing reliable.</div>
 </section>
 <section class="group" data-group="news">
 <h2>School news</h2><p>Create and manage official school announcements, achievements, examination updates and important events.</p>
@@ -87,7 +87,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{width:min(1120px
 <p class="muted" id="news-editor-status"></p></div></div>
 <div class="live-preview"><div class="live-preview-label">Existing news · edit or remove</div><div id="admin-news-list" style="padding:14px"></div></div>
 </section><section class="group" data-group="gallery"><h2>School gallery</h2><p>Add several school photos. They will appear on the public Gallery page after publishing.</p>
-<div class="live-preview"><div class="live-preview-label">Currently published gallery photos</div><div id="current-gallery" class="gallery-preview-grid"></div><div class="preview-empty" id="gallery-empty" hidden>No gallery photos are currently published on the live website.</div></div><div class="upload"><div class="field"><label for="gallery-files">Select photos</label><input id="gallery-files" type="file" accept="image/jpeg,image/png,image/webp" multiple></div><p class="muted">JPG, PNG or WebP · maximum 3 MB per photo · about 3 MB total per publish.</p><div id="gallery-previews" class="previews"></div></div>
+<div class="live-preview"><div class="live-preview-label">Currently published gallery photos</div><div id="current-gallery" class="gallery-preview-grid"></div><div class="preview-empty" id="gallery-empty" hidden>No gallery photos are currently published on the live website.</div></div><div class="upload"><div class="field"><label for="gallery-files">Select photos</label><input id="gallery-files" type="file" accept="image/jpeg,image/png,image/webp" multiple></div><p class="muted">JPG, PNG or WebP · maximum 5 MB per photo · images are optimized automatically before publishing.</p><div id="gallery-previews" class="previews"></div></div>
 <div class="status" id="gallery-count"></div>
 </section>
 <div class="note">Publishing writes the updated content and uploaded images to GitHub. Vercel will then deploy the changes to the live website.</div><div class="status" id="save-status" role="status"></div>
@@ -118,7 +118,7 @@ document.querySelectorAll(".group").forEach(group=>{
 });
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".group").forEach(x=>x.classList.toggle("active",x.dataset.group===btn.dataset.tab))}));
 document.querySelectorAll("[data-path]").forEach(el=>el.addEventListener(el.type==="checkbox"?"change":"input",()=>{setPath(content,el.dataset.path,el.type==="checkbox"?el.checked:el.value.trim());renderHeroPreview()}));
-document.querySelectorAll("[data-image]").forEach(el=>el.addEventListener("change",async()=>{const f=el.files?.[0];if(!f)return;if(f.size>3*1024*1024){alert("Choose an image smaller than 3 MB.");el.value="";return}imageChanges[el.dataset.image]=await readFile(f)}));
+document.querySelectorAll("[data-image]").forEach(el=>el.addEventListener("change",async()=>{const f=el.files?.[0];if(!f)return;if(f.size>5*1024*1024){alert("Choose an image smaller than 5 MB.");el.value="";return}imageChanges[el.dataset.image]=await readFile(f)}));
 function renderCurrentGallery(){
  const wrap=$("#current-gallery"),empty=$("#gallery-empty"); if(!wrap||!content)return; wrap.innerHTML="";
  const photos=content.gallery||[]; empty.hidden=photos.length>0;
@@ -131,7 +131,23 @@ function renderCurrentGallery(){
  });
 }
 function renderHeroPreview(){const h=content?.home||{};$("#hero-preview-eyebrow").textContent=h.heroEyebrow||"";$("#hero-preview-title").textContent=h.heroTitle||"";$("#hero-preview-description").textContent=h.heroDescription||"";const src=content?.images?.hero||"/assets/images/school.png";$("#hero-live-preview").style.backgroundImage="linear-gradient(90deg,#102847e8,#10284755),url("+JSON.stringify(src)+")"}
-function readFile(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve({name:file.name,type:file.type,data:String(r.result).split(",")[1]});r.onerror=reject;r.readAsDataURL(file)})}
+async function readFile(file){
+ if(file.size>5*1024*1024)throw new Error(file.name+" is larger than 5 MB.");
+ if(file.size<=2.7*1024*1024)return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve({name:file.name,type:file.type,data:String(r.result).split(",")[1]});r.onerror=reject;r.readAsDataURL(file)});
+ const bitmap=await createImageBitmap(file);
+ const canvas=document.createElement("canvas");let scale=Math.min(1,2400/Math.max(bitmap.width,bitmap.height));
+ let blob=null;
+ for(let pass=0;pass<5;pass++){
+  canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  const ctx=canvas.getContext("2d");ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+  for(const quality of [.84,.76,.68,.6]){blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",quality));if(blob&&blob.size<=2.7*1024*1024)break}
+  if(blob&&blob.size<=2.7*1024*1024)break;
+  scale*=.78;
+ }
+ bitmap.close();
+ if(!blob||blob.size>2.7*1024*1024)throw new Error(file.name+" could not be optimized below the upload limit.");
+ return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve({name:file.name.replace(/\\.[^.]+$/,"")+".webp",type:"image/webp",data:String(r.result).split(",")[1]});r.onerror=reject;r.readAsDataURL(blob)});
+}
 let galleryReadPromise=Promise.resolve();
 $("#gallery-files").addEventListener("change",e=>{
  pendingImages=[];$("#gallery-previews").innerHTML="";$("#gallery-count").textContent="Preparing selected photos…";
@@ -139,7 +155,7 @@ $("#gallery-files").addEventListener("change",e=>{
  galleryReadPromise=(async()=>{
   const next=[];
   for(const file of files){
-   if(file.size>3*1024*1024){alert(file.name+" is larger than 3 MB and was skipped.");continue}
+   if(file.size>5*1024*1024){alert(file.name+" is larger than 5 MB and was skipped.");continue}
    if(!["image/jpeg","image/png","image/webp"].includes(file.type)){alert(file.name+" is not a supported image.");continue}
    const item=await readFile(file);next.push(item);
    const box=document.createElement("div");box.className="preview";
