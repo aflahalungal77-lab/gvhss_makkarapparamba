@@ -88,3 +88,33 @@
  .home-gallery-card{flex-basis:78vw;width:78vw;max-width:340px}
 }
 @media(prefers-reduced-motion:reduce){.gallery-post img,.home-gallery-card img{transition:none}}
+
+
+/* Minimal gallery: photography is the focus, without decorative social-feed chrome. */
+.gallery-page .gallery-topline,
+.gallery-page .gallery-eyebrow,
+.gallery-page .gallery-hero-foot,
+.gallery-page .gallery-section-kicker,
+.gallery-page .gallery-section-heading p,
+.gallery-page .gallery-hint,
+.gallery-page .gallery-post-meta,
+.gallery-page .gallery-footer span { display:none !important; }
+.gallery-page .gallery-hero { padding-top:54px; padding-bottom:46px; background:#f7f8fa; border-top:0; }
+.gallery-page .gallery-hero h1 { margin:0 0 10px; font-size:clamp(36px,5vw,54px); letter-spacing:-.035em; color:#172b45; }
+.gallery-page .gallery-hero h1 em { color:inherit; }
+.gallery-page .gallery-hero .intro { color:#687589; font-size:14px; }
+.gallery-page .gallery-main { padding-top:48px; }
+.gallery-page .gallery-section-heading { margin-bottom:20px; }
+.gallery-page .gallery-section-heading h2 { margin:0; font-size:27px; letter-spacing:-.025em; color:#172b45; }
+.gallery-page .gallery-post { border:0; border-radius:10px; box-shadow:none; background:transparent; }
+.gallery-page .gallery-post .gallery-image-frame { aspect-ratio:4/4.5; border-radius:10px; background:#f1f3f5; }
+.gallery-page .gallery-post img { transition:none; }
+.gallery-page .gallery-post:hover img { transform:none; }
+.gallery-page .gallery-posts { gap:16px; padding-bottom:12px; scrollbar-width:thin; }
+.gallery-page .gallery-footer { justify-content:flex-start; }
+@media(max-width:700px) {
+  .gallery-page .gallery-hero { padding:42px 20px 34px; }
+  .gallery-page .gallery-hero h1 { font-size:36px; }
+  .gallery-page .gallery-main { padding-top:34px; }
+  .gallery-page .gallery-post .gallery-image-frame { aspect-ratio:4/4.8; }
+}
