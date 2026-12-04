@@ -7,15 +7,17 @@
 
 /* 1. RESET & DESIGN TOKENS */
 :root {
-  --blue: #1456a0;
-  --blue-dark: #0b3569;
-  --blue-light: #eaf3ff;
-  --blue-pale: #f5f9ff;
-  --navy: #102847;
+  --blue: #263f91;
+  --blue-dark: #192f70;
+  --blue-light: #edf0ff;
+  --blue-pale: #f5f6ff;
+  --navy: #17264d;
   --text: #34465c;
   --muted: #718096;
   --white: #ffffff;
-  --border: #e2eaf4;
+  --accent-orange: #f39a24;
+  --accent-yellow: #ffd34e;
+  --border: #e4e8f3;
   --shadow: 0 15px 40px rgba(17, 55, 99, 0.09);
   --radius: 18px;
   --container: 1160px;
@@ -2809,3 +2811,15 @@ textarea:focus-visible {
 
 /* Preserve line breaks entered in the admin editor. */
 .hero h1{white-space:pre-line}
+
+
+/* School identity accents: royal blue with restrained orange and yellow */
+.hero .eyebrow > span { background: var(--accent-yellow); }
+.hero .note-icon { border-color: rgba(255,211,78,.45); color: var(--accent-yellow); }
+.feature-card:nth-child(2) .feature-icon { background: #fff1dc; color: #bd6b08; }
+.feature-card:nth-child(3) .feature-icon { background: #fff7d8; color: #9b7400; }
+.section-heading .eyebrow > span,
+.welcome-copy .eyebrow > span,
+.contact-copy .eyebrow > span { background: var(--accent-orange); }
+.contact-detail .detail-icon { background: #fff2df; color: #bd6b08; }
+.small-note { border-left-color: var(--accent-yellow); }
