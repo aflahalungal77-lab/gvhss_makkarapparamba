@@ -63,7 +63,7 @@
     }
     const galleryImages = Array.isArray(data.gallery) ? data.gallery.filter(src => typeof src === "string" && src.startsWith("/assets/images/")) : [];
     const galleryStyle = document.createElement("style");
-    galleryStyle.textContent = ".photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.photo-card{margin:0;overflow:hidden;border-radius:18px;background:#f3f7fc;min-height:180px}.photo-card img{display:block;width:100%;height:260px;object-fit:cover;transition:transform .25s}.photo-card:hover img{transform:scale(1.03)}.home-gallery-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}.home-gallery-strip a{display:block;overflow:hidden;border-radius:15px;aspect-ratio:4/3;background:#f3f7fc}.home-gallery-strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}.home-gallery-strip a:hover img{transform:scale(1.04)}@media(max-width:600px){.home-gallery-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}";
+    galleryStyle.textContent = ".photo-grid,.home-gallery-strip{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 16px;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x}.photo-grid{margin:8px 0 20px}.photo-card{flex:0 0 clamp(250px,34vw,390px);width:clamp(250px,34vw,390px);margin:0;overflow:hidden;border-radius:16px;background:#f3f7fc;scroll-snap-align:start}.photo-card img{display:block;width:100%;height:clamp(190px,26vw,280px);object-fit:cover;transition:transform .25s}.photo-card:hover img{transform:scale(1.03)}.home-gallery-strip{margin-top:24px}.home-gallery-strip a{flex:0 0 clamp(250px,34vw,390px);width:clamp(250px,34vw,390px);display:block;overflow:hidden;border-radius:15px;aspect-ratio:4/3;background:#f3f7fc;scroll-snap-align:start}.home-gallery-strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}.home-gallery-strip a:hover img{transform:scale(1.04)}.photo-grid::-webkit-scrollbar,.home-gallery-strip::-webkit-scrollbar{height:8px}.photo-grid::-webkit-scrollbar-thumb,.home-gallery-strip::-webkit-scrollbar-thumb{background:#c7d5e4;border-radius:20px}.photo-grid,.home-gallery-strip{scrollbar-width:thin;scrollbar-color:#c7d5e4 transparent}@media(max-width:600px){.photo-grid,.home-gallery-strip{gap:12px;padding-bottom:12px}.photo-card,.home-gallery-strip a{flex-basis:82vw;width:82vw}.photo-card img{height:230px}}";
     document.head.appendChild(galleryStyle);
 
     // Show recent photos on the homepage as well as the full gallery page.
@@ -76,7 +76,7 @@
           strip.className = "home-gallery-strip";
           section.appendChild(strip);
         }
-        strip.innerHTML = galleryImages.slice(0, 3).map((src, i) =>
+        strip.innerHTML = galleryImages.map((src, i) =>
           '<a href="/pages/gallery.html" aria-label="Open school gallery"><img src="' + src.replace(/["<>]/g, "") + '" alt="GVHSS Makkaraparamba school photo ' + (i + 1) + '" loading="lazy"></a>'
         ).join("");
       }
