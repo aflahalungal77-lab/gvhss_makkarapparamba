@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css">\n  <link rel="stylesheet" href="css/gallery.css">
   <style>
     .gallery-preview { background: #f4f7fb; }
     .gallery-preview-inner { display:flex; align-items:center; justify-content:space-between; gap:32px; }
@@ -272,15 +272,25 @@
 
     <!-- SCHOOL GALLERY -->
     <section class="gallery-preview section-pad" id="gallery">
-      <div class="container gallery-preview-inner">
-        <div>
-          <p class="eyebrow"><span></span> School gallery</p>
-          <h2>Our school, <em>in moments.</em></h2>
-          <p class="gallery-preview-copy">Explore moments and memories from GVHSS Makkaraparamba. Photos will be added here soon.</p>
+      <div class="container">
+        <div class="gallery-preview-inner">
+          <div>
+            <p class="eyebrow"><span></span> School gallery</p>
+            <h2>Our school, <em>in moments.</em></h2>
+            <p class="gallery-preview-copy">Explore moments and memories from GVHSS Makkaraparamba.</p>
+            <span class="home-gallery-count" data-gallery-count>Loading photos…</span>
+          </div>
+          <a class="button button-primary" href="pages/gallery.html">
+            More Photos <i data-lucide="arrow-right"></i>
+          </a>
         </div>
-        <a class="button button-primary" href="pages/gallery.html">
-          More Photos <i data-lucide="arrow-right"></i>
-        </a>
+        <div class="home-gallery-rail-wrap">
+          <button class="home-gallery-arrow" type="button" data-gallery-prev aria-label="Scroll gallery left" disabled>←</button>
+          <div class="home-gallery-strip" aria-label="Swipeable school gallery photos" tabindex="0">
+            <div class="home-gallery-empty" hidden>School photographs will appear here soon.</div>
+          </div>
+          <button class="home-gallery-arrow" type="button" data-gallery-next aria-label="Scroll gallery right">→</button>
+        </div>
       </div>
     </section>
 
