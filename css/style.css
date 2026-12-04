@@ -2809,3 +2809,13 @@ textarea:focus-visible {
 
 /* Preserve line breaks entered in the admin editor. */
 .hero h1{white-space:pre-line}
+
+/* Restrained warm accents for school information cards */
+.feature-card:not(.feature-card-blue) .feature-icon,
+.image-label .label-star {
+  background: #fff3df;
+  color: #a65d13;
+}
+.feature-card:not(.feature-card-blue):hover {
+  border-color: #e8c58f;
+}
