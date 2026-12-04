@@ -1,9 +1,4 @@
 /*
-  Cloudflare Pages response headers.
-  HTML always revalidates; content JSON has a short edge TTL; versioned-by-deploy
-  static assets are cached aggressively.
-*/
-/*
   Cache-Control: public, max-age=0, must-revalidate
 
 /data/site-content.json
