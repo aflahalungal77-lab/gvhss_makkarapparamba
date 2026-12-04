@@ -2914,3 +2914,73 @@ body{background:#fff;color:#263653}
  .welcome-grid,.community-grid{gap:42px}
 }
 @media(prefers-reduced-motion:reduce){.feature-card,.home-news-card,.memory-card img,.button{transition:none!important}}
+
+
+/* Refinement: show the real school photo clearly; reserve warm accents for cards */
+.hero{
+  min-height: min(760px, calc(100svh - 78px));
+  background:#fff;
+  color:var(--navy);
+}
+.hero-photo{
+  transform:none;
+  animation:none;
+  background-position:center 48%;
+  background-size:cover;
+}
+.hero-shade{background:transparent!important}
+.hero-content{
+  max-width:var(--container);
+  padding-top:90px;
+  padding-bottom:110px;
+}
+.hero-content .eyebrow{
+  color:var(--blue);
+  border:0;
+  background:rgba(255,255,255,.94);
+  box-shadow:0 5px 22px rgba(23,38,77,.08);
+}
+.hero .eyebrow>span{background:var(--blue)}
+.hero h1,.hero .hero-description{color:#17264d;text-shadow:0 1px 12px rgba(255,255,255,.72)}
+.hero h1 em{color:var(--blue)}
+.hero .button-primary{
+  background:var(--blue);
+  color:#fff;
+  box-shadow:0 9px 25px rgba(38,63,145,.2);
+}
+.hero .button-primary:hover{background:var(--blue-dark)}
+.hero .button-glass{
+  color:var(--blue);
+  border-color:rgba(38,63,145,.28);
+  background:rgba(255,255,255,.9);
+}
+.hero-note{
+  width:fit-content;
+  padding:12px 16px;
+  border-radius:15px;
+  background:rgba(255,255,255,.94);
+  box-shadow:0 7px 24px rgba(23,38,77,.09);
+  color:var(--navy);
+}
+.hero-note .note-icon{
+  color:var(--blue);
+  border-color:rgba(38,63,145,.2);
+}
+.hero-bottom{color:var(--navy);text-shadow:0 1px 8px rgba(255,255,255,.9)}
+/* Warm orange/yellow accents are limited to card tops only */
+.eyebrow>span{background:var(--blue)}
+.label-star{background:#edf0ff;color:var(--blue)}
+.quote-mark,.quote-caption{color:inherit}
+.contact-detail .detail-icon{background:#edf0ff;color:var(--blue)}
+.small-note{border-left-color:var(--blue)}
+.hero .eyebrow,.hero .note-icon,.hero .button-primary{border-color:rgba(38,63,145,.18)}
+.feature-card:before,.home-news-card:before{background:var(--accent-orange)}
+.feature-card:nth-child(2):before,.home-news-card:nth-child(2):before{background:var(--accent-yellow)}
+.feature-card:nth-child(3):before,.home-news-card:nth-child(3):before{background:var(--accent-orange)}
+.feature-card-blue:before{background:var(--accent-yellow)}
+@media(max-width:760px){
+  .hero{min-height:640px}
+  .hero-photo{background-position:55% center}
+  .hero-content{padding-top:75px;padding-bottom:105px}
+  .hero-content .eyebrow,.hero-note{max-width:100%}
+}
