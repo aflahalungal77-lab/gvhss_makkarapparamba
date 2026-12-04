@@ -133,19 +133,19 @@ function renderCurrentGallery(){
 function renderHeroPreview(){const h=content?.home||{};$("#hero-preview-eyebrow").textContent=h.heroEyebrow||"";$("#hero-preview-title").textContent=h.heroTitle||"";$("#hero-preview-description").textContent=h.heroDescription||"";const src=content?.images?.hero||"/assets/images/school.png";$("#hero-live-preview").style.backgroundImage="linear-gradient(90deg,#102847e8,#10284755),url("+JSON.stringify(src)+")"}
 async function readFile(file){
  if(file.size>5*1024*1024)throw new Error(file.name+" is larger than 5 MB.");
- if(file.size<=2.7*1024*1024)return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve({name:file.name,type:file.type,data:String(r.result).split(",")[1]});r.onerror=reject;r.readAsDataURL(file)});
+ if(file.size<=1.2*1024*1024)return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve({name:file.name,type:file.type,data:String(r.result).split(",")[1]});r.onerror=reject;r.readAsDataURL(file)});
  const bitmap=await createImageBitmap(file);
- const canvas=document.createElement("canvas");let scale=Math.min(1,2400/Math.max(bitmap.width,bitmap.height));
+ const canvas=document.createElement("canvas");let scale=Math.min(1,1920/Math.max(bitmap.width,bitmap.height));
  let blob=null;
  for(let pass=0;pass<5;pass++){
   canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
-  const ctx=canvas.getContext("2d");ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
-  for(const quality of [.84,.76,.68,.6]){blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",quality));if(blob&&blob.size<=2.7*1024*1024)break}
-  if(blob&&blob.size<=2.7*1024*1024)break;
+  canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);
+  for(const quality of [.78,.68,.58,.5]){blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",quality));if(blob&&blob.size<=1.2*1024*1024)break}
+  if(blob&&blob.size<=1.2*1024*1024)break;
   scale*=.78;
  }
  bitmap.close();
- if(!blob||blob.size>2.7*1024*1024)throw new Error(file.name+" could not be optimized below the upload limit.");
+ if(!blob||blob.size>1.2*1024*1024)throw new Error(file.name+" could not be optimized. Try a smaller image.");
  return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve({name:file.name.replace(/\\.[^.]+$/,"")+".webp",type:"image/webp",data:String(r.result).split(",")[1]});r.onerror=reject;r.readAsDataURL(blob)});
 }
 let galleryReadPromise=Promise.resolve();
@@ -153,21 +153,21 @@ $("#gallery-files").addEventListener("change",e=>{
  pendingImages=[];$("#gallery-previews").innerHTML="";$("#gallery-count").textContent="Preparing selected photos…";
  const files=[...e.target.files];
  galleryReadPromise=(async()=>{
-  const next=[];
-  for(const file of files){
-   if(file.size>5*1024*1024){alert(file.name+" is larger than 5 MB and was skipped.");continue}
-   if(!["image/jpeg","image/png","image/webp"].includes(file.type)){alert(file.name+" is not a supported image.");continue}
-   const item=await readFile(file);next.push(item);
-   const box=document.createElement("div");box.className="preview";
-   const img=document.createElement("img");img.src="data:"+item.type+";base64,"+item.data;img.alt=file.name;
-   const label=document.createElement("span");label.textContent=file.name;label.style.cssText="display:block;font-size:10px;margin-top:5px;overflow-wrap:anywhere";
-   box.append(img,label);$("#gallery-previews").append(box);
-  }
+  const valid=files.filter(file=>file.size<=5*1024*1024&&["image/jpeg","image/png","image/webp"].includes(file.type));
+  if(valid.length!==files.length)$("#gallery-count").textContent="Skipped unsupported files or files larger than 5 MB.";
+  const next=await Promise.all(valid.map(file=>readFile(file)));
   pendingImages=next;
-  $("#gallery-count").textContent=pendingImages.length+" photo(s) ready to upload.";
+  $("#gallery-previews").innerHTML="";
+  next.forEach((item,index)=>{
+   const box=document.createElement("div");box.className="preview";
+   const img=document.createElement("img");img.src="data:"+item.type+";base64,"+item.data;img.alt=valid[index].name;
+   const label=document.createElement("span");label.textContent=valid[index].name+" · "+(Math.round(item.data.length*.75/1024))+" KB";label.style.cssText="display:block;font-size:10px;margin-top:5px;overflow-wrap:anywhere";
+   box.append(img,label);$("#gallery-previews").append(box);
+  });
+  $("#gallery-count").textContent=next.length+" photo(s) optimized and ready.";
  })().catch(error=>{$("#gallery-count").textContent="Could not prepare photos: "+error.message;throw error});
 });
-$("#save").addEventListener("click",async()=>{const b=$("#save");b.disabled=true;b.textContent="Publishing…";$("#save-status").textContent="Preparing photos and uploading changes…";try{await galleryReadPromise;const uploads=[...Object.entries(imageChanges).map(([key,file])=>({...file,key})),...pendingImages];const r=await fetch("/api/admin/publish",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({content,uploads})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Publishing failed.");content=d.content||content;renderCurrentGallery();renderHeroPreview();imageChanges={};pendingImages=[];$("#gallery-files").value="";$("#gallery-previews").innerHTML="";$("#gallery-count").textContent="";$("#save-status").textContent=d.message||"Published successfully."; }catch(err){$("#save-status").textContent=err.message;$("#save-status").style.color="#b33a3a"}finally{b.disabled=false;b.textContent="Save & Publish"}});
+$("#save").addEventListener("click",async()=>{const b=$("#save");b.disabled=true;b.textContent="Publishing…";$("#save-status").style.color="var(--green)";$("#save-status").textContent="Preparing images…";try{await galleryReadPromise;const uploads=[...Object.entries(imageChanges).map(([key,file])=>({...file,key})),...pendingImages];$("#save-status").textContent="Uploading and publishing in one batch…";const r=await fetch("/api/admin/publish",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({content,uploads})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Publishing failed.");content=d.content||content;renderCurrentGallery();renderHeroPreview();imageChanges={};pendingImages=[];$("#gallery-files").value="";$("#gallery-previews").innerHTML="";$("#gallery-count").textContent="";$("#save-status").textContent=d.message||"Published successfully."; }catch(err){$("#save-status").textContent=err.message;$("#save-status").style.color="#b33a3a"}finally{b.disabled=false;b.textContent="Save & Publish"}});
 
 const newsTitle=$("#news-title"),newsCategory=$("#news-category"),newsDate=$("#news-date"),newsSummary=$("#news-summary"),newsBody=$("#news-body"),newsStatus=$("#news-status"),newsPinned=$("#news-pinned");
 let editingNewsId=null;
