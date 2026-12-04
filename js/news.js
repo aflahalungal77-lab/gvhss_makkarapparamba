@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   section.hidden = true;
 
   try {
-    const response = await fetch("/data/site-content.json", { cache: "no-store" });
+    const response = await fetch("/data/site-content.json");
     if (!response.ok) throw new Error("News data unavailable");
 
     const data = await response.json();
