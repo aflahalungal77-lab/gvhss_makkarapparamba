@@ -53,9 +53,9 @@
     "contact": true
   },
   "theme": {
-    "primary": "#003066",
-    "navy": "#023579",
-    "pale": "#ffbb00"
+    "primary": "#263f91",
+    "navy": "#192f70",
+    "pale": "#f5f6ff"
   },
   "news": [
     {
