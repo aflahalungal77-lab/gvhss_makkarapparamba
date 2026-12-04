@@ -1,0 +1,153 @@
+/* GVHSS Makkaraparamba — responsive system
+   Mobile-first foundations, then tablet and desktop refinements. */
+:root{--responsive-gutter:clamp(16px,4.5vw,32px)}
+html{width:100%;overflow-x:clip;scroll-behavior:smooth}
+body{width:100%;min-width:320px;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,svg,video,iframe{max-width:100%}
+button,input,select,textarea{font:inherit;max-width:100%}
+a,button{-webkit-tap-highlight-color:transparent}
+.container,.ab-container,.wrap,.gallery-wrap{width:min(100% - 2*var(--responsive-gutter),1200px);margin-inline:auto}
+main,section,header,footer{min-width:0}
+h1,h2,h3,p{overflow-wrap:break-word}
+section{scroll-margin-top:90px}
+
+/* Navigation and top bars */
+.topbar .container,.nav-wrap,.ab-nav,.nav{width:min(100% - 2*var(--responsive-gutter),1200px);margin-inline:auto}
+.nav-wrap{gap:12px}
+.brand,.ab-brand{min-width:0}
+.brand-copy small,.ab-brand small{letter-spacing:.08em}
+.main-nav{z-index:50}
+.menu-toggle{flex:0 0 auto;min-width:44px;min-height:44px}
+.main-nav a,.ab-home,.back,.nav a{min-height:44px}
+.ab-header{position:sticky;top:0}
+
+/* Home hero */
+.hero{min-height:clamp(560px,82svh,790px);min-height:clamp(560px,82vh,790px)}
+.hero-content{width:min(100% - 2*var(--responsive-gutter),1200px);padding-top:clamp(64px,10vh,110px);padding-bottom:clamp(100px,15vh,140px)}
+.hero h1{font-size:clamp(2.45rem,8.5vw,5rem);line-height:1.06;letter-spacing:-.045em}
+.hero-description{font-size:clamp(14px,3.7vw,17px);line-height:1.75;max-width: min(100%,560px)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-note{max-width:100%}
+.hero-bottom{width:min(100% - 2*var(--responsive-gutter),1200px);gap:12px;flex-wrap:wrap}
+
+/* Content sections and grids */
+.section-pad{padding-block:clamp(58px,8vw,108px)}
+.welcome-grid,.contact-grid,.ab-intro-grid{grid-template-columns:minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.welcome-image-wrap,.welcome-copy,.contact-copy,.contact-form,.ab-photo-wrap,.ab-copy{min-width:0}
+.welcome-image{width:100%;height:auto;max-height:520px;object-fit:cover}
+.section-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.section-heading>*,.gallery-preview-inner>*{min-width:0}
+.feature-grid,.home-news-grid{grid-template-columns:minmax(0,1fr)}
+.feature-card{min-width:0}
+.gallery-preview-inner{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.gallery-preview-inner .button{align-self:flex-start}
+.contact-form{width:100%;min-width:0}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;min-width:0}
+.contact-form textarea{resize:vertical}
+.footer-main,.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.button{min-height:46px;max-width:100%;white-space:normal}
+.whatsapp-float{max-width:calc(100vw - 28px)}
+
+/* About page */
+.ab-hero{min-height:clamp(440px,65svh,650px);min-height:clamp(440px,65vh,650px)}
+.ab-hero-content{padding-block:clamp(64px,10vw,100px)}
+.ab-hero h1{font-size:clamp(2.35rem,8vw,4.5rem);letter-spacing:-.045em;overflow-wrap:anywhere}
+.ab-hero p{font-size:clamp(14px,3.5vw,17px)}
+.ab-intro{padding-block:clamp(58px,8vw,100px)}
+.ab-photo{width:100%;height:auto;max-height:520px;object-fit:cover}
+.ab-value-grid{grid-template-columns:minmax(0,1fr)}
+.ab-closing-inner,.ab-footer-inner{gap:20px;flex-wrap:wrap}
+
+/* Standalone gallery and news pages */
+.topline{padding-inline:var(--responsive-gutter)}
+.nav{gap:12px;flex-wrap:wrap}
+.brand{overflow-wrap:anywhere}
+.hero{max-width:100%}
+.gallery-wrap,.wrap{min-width:0}
+.gallery-wrap{padding-inline:0}
+.photo-grid{max-width:100%;overscroll-behavior-inline:contain}
+.photo-card{min-width:0}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.filters>*{flex:0 0 auto}
+.grid{grid-template-columns:minmax(0,1fr)}
+.card,.detail{min-width:0}
+.detail-body{overflow-wrap:anywhere}
+.empty{max-width:100%}
+
+/* Admin usability */
+.shell{width:min(100% - 28px,1200px);margin-inline:auto}
+.layout{grid-template-columns:minmax(0,1fr)}
+.side{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding-bottom:8px;scrollbar-width:thin}
+.tab{flex:0 0 auto;min-height:44px}
+.content,.panel,.group,.live-preview{min-width:0;max-width:100%}
+.panel-head,.actions{gap:12px;flex-wrap:wrap}
+.field input,.field select,.field textarea,input,select,textarea{max-width:100%;min-width:0}
+.gallery-preview-grid,.previews{grid-template-columns:repeat(2,minmax(0,1fr))}
+.btn{min-height:44px}
+
+/* Small phones */
+@media(max-width:420px){
+ .topbar{font-size:10px}
+ .hero{min-height:590px}
+ .hero h1{font-size:clamp(2.25rem,10vw,2.8rem)}
+ .hero-content{padding-top:58px;padding-bottom:104px}
+ .hero-bottom{font-size:9px}
+ .brand-logo{width:42px;height:42px}
+ .feature-card{padding:22px}
+ .ab-hero h1{font-size:clamp(2.2rem,10vw,2.8rem)}
+ .ab-nav{min-height:66px}
+ .gallery-preview-inner .button{width:100%;justify-content:center}
+ .gallery-preview-inner{gap:18px}
+ .gallery-preview-copy{font-size:14px}
+ .contact-form{padding:22px 17px}
+ .footer-bottom{font-size:11px}
+ .gallery-preview-grid,.previews{grid-template-columns:1fr}
+}
+
+/* Larger phones and small tablets */
+@media(min-width:600px){
+ .feature-grid,.home-news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ab-value-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gallery-preview-inner{flex-direction:row;align-items:center;justify-content:space-between}
+ .gallery-preview-inner .button{align-self:center;flex:0 0 auto}
+ .gallery-preview-inner>div{max-width:65%}
+ .gallery-preview-inner .home-gallery-strip{width:100%}
+ .gallery-preview-inner{flex-wrap:wrap}
+ .gallery-preview-inner>div{max-width:100%}
+ .gallery-preview-inner .home-gallery-strip{flex-basis:100%}
+ .gallery-preview-inner .button{margin-left:auto}
+ .gallery-preview-inner{column-gap:24px}
+ .gallery-preview-inner>div:first-child{flex:1 1 55%}
+ .contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .gallery-preview-grid,.previews{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* Tablet */
+@media(min-width:760px){
+ :root{--responsive-gutter:clamp(28px,5vw,52px)}
+ .welcome-grid,.ab-intro-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ab-value-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .layout{grid-template-columns:190px minmax(0,1fr)}
+ .side{display:flex;flex-direction:column;overflow:visible}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Desktop */
+@media(min-width:1024px){
+ .feature-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .home-news-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ab-value-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .contact-grid{grid-template-columns:minmax(0,.9fr) minmax(420px,1.1fr)}
+ .welcome-grid{gap:clamp(48px,7vw,90px)}
+ .hero-content{padding-top:110px;padding-bottom:140px}
+}
+
+/* Respect reduced-motion preferences */
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
