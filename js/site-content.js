@@ -1,7 +1,7 @@
 (async function () {
   const fallback = {};
   try {
-    const response = await fetch("/data/site-content.json");
+    const response = await fetch("/data/site-content.json?fresh=" + Date.now(), { cache: "no-store", headers: { "Cache-Control": "no-cache" } });
     if (!response.ok) throw new Error("Site content request failed: " + response.status);
     const data = await response.json();
     const home = data.home || {};
