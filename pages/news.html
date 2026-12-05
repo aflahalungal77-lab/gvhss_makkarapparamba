@@ -55,6 +55,23 @@
 
 </style>  <link rel="stylesheet" href="../css/responsive.css">
 <style>
+/* Final overrides loaded after shared responsive styles. */
+body.news-page .hero{padding:34px 20px 28px!important}
+body.news-page .hero h1{margin:6px 0!important;font-size:clamp(30px,4.5vw,44px)!important}
+body.news-page .wrap{margin:22px auto 40px!important}
+body.news-page .filters{margin-bottom:12px!important}
+body.news-page .grid{gap:14px!important}
+body.news-page .card{min-height:0!important;padding:18px!important}
+body.news-page .card h2{margin:10px 0 6px!important}
+body.news-page .card p{margin:0 0 10px!important}
+body.news-page footer{padding:16px!important}
+@media(max-width:560px){
+ body.news-page .hero{padding:28px 16px 24px!important}
+ body.news-page .wrap{margin:16px auto 30px!important}
+ body.news-page .card{padding:16px!important}
+}
+</style>
+<style>
 /* News page spacing and grid: keep the page compact on every screen. */
 .news-page .hero{padding:42px 20px 36px}
 .news-page .hero h1{margin:9px 0;font-size:clamp(32px,5vw,48px)}
