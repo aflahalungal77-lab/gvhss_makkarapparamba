@@ -75,8 +75,11 @@
       const image = document.createElement("img");
       image.src = safeImagePath(src);
       image.alt = "GVHSS Makkaraparamba school photograph " + (index + 1);
-      image.loading = index < 2 ? "eager" : "lazy";
+      image.loading = index === 0 ? "eager" : "lazy";
       image.decoding = "async";
+      image.fetchPriority = index === 0 ? "high" : "auto";
+      image.width = 1200;
+      image.height = 1350;
       image.addEventListener("error", () => {
         const parent = image.closest(".gallery-post, .home-gallery-card");
         if (parent) parent.classList.add("image-unavailable");
