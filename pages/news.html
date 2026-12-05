@@ -54,11 +54,32 @@
 }
 
 </style>  <link rel="stylesheet" href="../css/responsive.css">
+<style>
+/* News page spacing and grid: keep the page compact on every screen. */
+.news-page .hero{padding:42px 20px 36px}
+.news-page .hero h1{margin:9px 0;font-size:clamp(32px,5vw,48px)}
+.news-page .intro{line-height:1.6}
+.news-page .wrap{width:min(1080px,calc(100% - 36px));margin:28px auto 54px}
+.news-page .filters{margin-bottom:16px;padding-bottom:4px}
+.news-page .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.news-page .card{min-height:190px;padding:19px}
+.news-page .card h2{margin:12px 0 7px}
+.news-page .card p{margin-bottom:12px}
+.news-page .detail-container{margin:20px auto 42px}
+.news-page footer{padding:18px 20px}
+@media(max-width:800px){.news-page .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+ .news-page .hero{padding:34px 18px 28px}
+ .news-page .wrap{width:calc(100% - 28px);margin:22px auto 38px}
+ .news-page .grid{grid-template-columns:1fr;gap:12px}
+ .news-page .card{min-height:0;padding:17px}
+}
+</style>
   <script src="../js/navigation.js" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CollectionPage","name":"School News and Updates - GVHSS Makkaraparamba","url":"https://gvhss-makkarapparamba.pages.dev/pages/news.html","about":{"@id":"https://gvhss-makkarapparamba.pages.dev/#school"},"isPartOf":{"@type":"WebSite","name":"GVHSS Makkaraparamba","url":"https://gvhss-makkarapparamba.pages.dev/"}}
 </script>
-</head><body><div class="topline"></div><header class="nav"><a class="brand" href="../index.html"><img src="../assets/images/logo.png" alt="GVHSS logo"><span><strong>GVHSS</strong><small>MAKKARAPPARAMBA</small></span></a><a class="back" href="../index.html">← Back to Home</a></header><main><section class="hero"><p class="eyebrow">GVHSS Makkaraparamba</p><h1>School News & Updates</h1><p class="intro">Important announcements, achievements and updates from our school community.</p></section><section class="wrap"><div id="filters" class="filters"></div><div id="news-content" class="grid"><div class="empty">Loading school news…</div></div></section></main><footer>© GVHSS Makkaraparamba · Official School Updates</footer>
+</head><body class="news-page"><div class="topline"></div><header class="nav"><a class="brand" href="../index.html"><img src="../assets/images/logo.png" alt="GVHSS logo"><span><strong>GVHSS</strong><small>MAKKARAPPARAMBA</small></span></a><a class="back" href="../index.html">← Back to Home</a></header><main><section class="hero"><p class="eyebrow">GVHSS Makkaraparamba</p><h1>School News & Updates</h1><p class="intro">Important announcements, achievements and updates from our school community.</p></section><section class="wrap"><div id="filters" class="filters"></div><div id="news-content" class="grid"><div class="empty">Loading school news…</div></div></section></main><footer>© GVHSS Makkaraparamba · Official School Updates</footer>
 <script>
 (async()=>{const root=document.getElementById("news-content"),filters=document.getElementById("filters");let all=[];let active="All";const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));const date=s=>{if(!s)return"";const d=new Date(s+"T00:00:00");return Number.isNaN(d.getTime())?s:d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})};function render(){const id=new URLSearchParams(location.search).get("id");if(id){const item=all.find(n=>n.id===id&&n.status==="published");document.querySelector(".hero")?.classList.add("hidden");root.className="detail-container";root.innerHTML=item?'<article class="detail"><div class="meta"><span class="tag">'+esc(item.category)+'</span><time>'+esc(date(item.date))+'</time></div><h2>'+esc(item.title)+'</h2><p class="detail-body">'+esc(item.body)+'</p></article>':'<div class="empty"><strong>News not found</strong>This news may have been removed or is not published.</div>';filters.classList.add("hidden");return}root.className="grid";const items=all.filter(n=>n.status==="published"&&(active==="All"||n.category===active)).sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)||(b.date||"").localeCompare(a.date||""));root.innerHTML=items.length?items.map(n=>'<article class="card"><div class="meta"><span class="tag">'+esc(n.category)+'</span><time>'+esc(date(n.date))+'</time></div><h2>'+esc(n.title)+'</h2><p>'+esc(n.summary)+'</p><a class="read" href="?id='+encodeURIComponent(n.id)+'">Read full news →</a></article>').join(""):'<div class="empty"><strong>No news published yet</strong>School announcements and updates will appear here.</div>'}try{const r=await fetch("/data/site-content.json", { cache: "no-store" });if(!r.ok)throw Error();const d=await r.json();all=Array.isArray(d.news)?d.news:[];const cats=["All",...new Set(all.filter(n=>n.status==="published").map(n=>n.category).filter(Boolean))];filters.innerHTML=cats.map(c=>'<button class="filter'+(c==="All"?" active":"")+'" data-category="'+esc(c)+'">'+esc(c)+'</button>').join("");filters.addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;active=b.dataset.category;filters.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});render()}catch(e){root.innerHTML='<div class="empty"><strong>Unable to load news</strong>Please try again later.</div>'}})();
 </script></body></html>
