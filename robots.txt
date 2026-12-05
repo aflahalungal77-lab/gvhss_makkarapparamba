@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin.html
 Disallow: /api/
 
-Sitemap: https://gvhss-makkarapparamba.pages.dev/sitemap.xml
+Sitemap: https://gvhssmakkarapparamba.vercel.app/sitemap.xml
