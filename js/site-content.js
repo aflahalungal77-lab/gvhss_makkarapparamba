@@ -119,7 +119,7 @@
       }
     }
 
-    if (location.pathname.endsWith("/pages/gallery.html") || location.pathname.endsWith("/pages/gallery")) {
+    if (["/gallery", "/gallery/", "/pages/gallery", "/pages/gallery/", "/pages/gallery.html"].includes(location.pathname.replace(/\\/+$/, "") || "/")) {
       setText(".gallery-hero h1", data.galleryTitle || "Our School Gallery");
       setText(".intro", data.galleryDescription || "A place for the moments, memories and experiences that make our school special.");
       const rail = document.querySelector(".gallery-posts");
