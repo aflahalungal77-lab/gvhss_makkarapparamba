@@ -1,7 +1,6 @@
 (async function () {
-  const fallback = {};
   try {
-    const response = await fetch("/data/site-content.json?fresh=" + Date.now(), { cache: "no-store", headers: { "Cache-Control": "no-cache" } });
+    const response = await fetch("/data/site-content.json", { cache: "no-store" });
     if (!response.ok) throw new Error("Site content request failed: " + response.status);
     const data = await response.json();
     const home = data.home || {};
@@ -141,11 +140,11 @@
     const homeEmpty = document.querySelector(".home-gallery-empty");
     const galleryCount = document.querySelector(".gallery-page [data-gallery-count]");
     const homeCount = document.querySelector("#gallery [data-gallery-count]");
-    if (galleryEmpty) galleryEmpty.hidden = false;
-    if (homeEmpty) homeEmpty.hidden = false;
-    if (galleryCount) galleryCount.textContent = "Gallery temporarily unavailable";
-    if (homeCount) homeCount.textContent = "Gallery temporarily unavailable";
-    const rail = document.querySelector(".gallery-posts");
-    if (rail) rail.replaceChildren();
+    const galleryRail = document.querySelector(".gallery-posts");
+    const homeRail = document.querySelector(".home-gallery-strip");
+    if (galleryEmpty && (!galleryRail || !galleryRail.querySelector("img"))) galleryEmpty.hidden = false;
+    if (homeEmpty && (!homeRail || !homeRail.querySelector("img"))) homeEmpty.hidden = false;
+    if (galleryCount && (!galleryRail || !galleryRail.querySelector("img"))) galleryCount.textContent = "Gallery temporarily unavailable";
+    if (homeCount && (!homeRail || !homeRail.querySelector("img"))) homeCount.textContent = "Gallery temporarily unavailable";
   }
 })();
