@@ -1,4 +1,12 @@
-/pages/news /pages/news.html 200
-/pages/news/ /pages/news.html 200
+/about /pages/about.html 200
+/about/ /pages/about.html 200
+/pages/about /pages/about.html 200
+/pages/about/ /pages/about.html 200
 /news /pages/news.html 200
 /news/ /pages/news.html 200
+/pages/news /pages/news.html 200
+/pages/news/ /pages/news.html 200
+/gallery /pages/gallery.html 200
+/gallery/ /pages/gallery.html 200
+/pages/gallery /pages/gallery.html 200
+/pages/gallery/ /pages/gallery.html 200
